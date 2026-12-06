@@ -1,0 +1,351 @@
+{
+ "D1": {
+  "ready": true,
+  "min_cluster_tiles": 4,
+  "decal_forbidden_share": 0.5,
+  "max_count": 0
+ },
+ "D3": {
+  "ready": true,
+  "max_deg": 56.0,
+  "body_min_hex": 20,
+  "body_dilate_hex": 1,
+  "water_band_px": 16,
+  "min_cluster_px": 32,
+  "max_clusters": 0
+ },
+ "D4": {
+  "ready": true,
+  "hum_tophat": 300,
+  "hum_max_px": 64,
+  "hum_ring_deg": 5.0,
+  "hum_deg": 20.0,
+  "cliff_deg": 30.0,
+  "cliff_max_px": 32,
+  "cliff_ring_deg": 8.0,
+  "max_count": 0,
+  "vanilla_allow": [
+   [
+    "hummock",
+    240,
+    726
+   ]
+  ]
+ },
+ "D2": {
+  "ready": true,
+  "block_px": 64,
+  "sigma_px": 2.0,
+  "min_edge_px": 60,
+  "west_pct": 95,
+  "threshold": 0.2977,
+  "max_share": 0.06
+ },
+ "D5": {
+  "ready": true,
+  "decal": {
+   "flat": {
+    "dmin": [
+     -0.14,
+     0.002
+    ],
+    "dmax": [
+     -0.002,
+     0.105
+    ]
+   },
+   "mountain": {
+    "dmin": [
+     -0.08,
+     0.002
+    ],
+    "dmax": [
+     -0.002,
+     0.062
+    ]
+   }
+  },
+  "tree_float": 1.5,
+  "tree_buried": -4.4,
+  "prop_margin": 0.05,
+  "prop_min_west": 5,
+  "gw_link_hex": 4.0,
+  "gw_min_chain": 3,
+  "stray_water_px2": 8,
+  "stray_link_tiles": 1,
+  "stray_min_tiles": 1,
+  "max_count": 0
+ },
+ "D6": {
+  "ready": true,
+  "floor_window": 13,
+  "min_patch": 3,
+  "walk_seed_relief": 1500,
+  "blocked_low_relief": -2800.0,
+  "walk_high_relief": 4000.0,
+  "max_count": 0
+ },
+ "D7": {
+  "ready": true,
+  "a_run": 4,
+  "a_max_share": 0.35,
+  "b_hard_step": 190,
+  "b_max_share": 0.14,
+  "b_run": 24,
+  "b_max_runs": 0,
+  "c_deg": 51.3,
+  "c_max_share": 0.06,
+  "c_border": 8
+ },
+ "_west_calibration": {
+  "D1": {
+   "west_snow_tiles_on_desert_ground": 2,
+   "west_clusters": 0,
+   "note": "mapdata climate 2 not used: 1508 snow tiles on walkable Atlas plateau in vanilla"
+  },
+  "D2": {
+   "blocks": 1156,
+   "p50": 0.095,
+   "p95": 0.298,
+   "max": 0.833,
+   "share_above": 0.0502
+  },
+  "D3": {
+   "steep_px_all_land": 6552,
+   "steep_px_outside": 38,
+   "clusters_ge_min": 0,
+   "largest_cluster_px": 26,
+   "top": [],
+   "land_slope_deg": {
+    "p99": 24.75,
+    "p999": 38.0,
+    "p9999": 60.75,
+    "max": 83.5
+   },
+   "outside_exclusions_deg": {
+    "p9999": 41.25,
+    "max": 65.0
+   }
+  },
+  "D4": {
+   "hummock": 0,
+   "mini_cliff": 0,
+   "vanilla_allowed": 1,
+   "frag_gate": {},
+   "islet": 0,
+   "pond": 0,
+   "hummock_west_max_deg_excl_allow": 17.3,
+   "hummock_allowed": [
+    240,
+    726,
+    69.7
+   ]
+  },
+  "D5": {
+   "stray_layer1": 0,
+   "props": 0,
+   "decals": 0,
+   "trees": {
+    "floating": 0,
+    "buried": 0
+   },
+   "decal_ranges": {
+    "west_flat_range": {
+     "dmin": [
+      -0.1336,
+      0.0
+     ],
+     "dmax": [
+      0.0,
+      0.0989
+     ]
+    },
+    "west_mountain_range": {
+     "dmin": [
+      -0.0754,
+      0.0
+     ],
+     "dmax": [
+      0.0,
+      0.0572
+     ]
+    }
+   },
+   "tree_err_range": [
+    -4.375,
+    1.477
+   ],
+   "prop_pooled_ground_range": [
+    -1.109,
+    0.966
+   ]
+  },
+  "D6": {
+   "blocked_patches": 459,
+   "walk_high_seed_patches": 556,
+   "blocked_min_median": -2783.0,
+   "walk_max_median": 3990.2,
+   "blocked_low": 0,
+   "walk_high": 0,
+   "blocked_lowest": [
+    [
+     72,
+     807,
+     25,
+     -2783
+    ],
+    [
+     476,
+     525,
+     16,
+     -2492
+    ],
+    [
+     247,
+     760,
+     15,
+     -1532
+    ],
+    [
+     656,
+     283,
+     160,
+     -1495
+    ],
+    [
+     180,
+     701,
+     9,
+     -1449
+    ],
+    [
+     293,
+     795,
+     15,
+     -1333
+    ],
+    [
+     768,
+     349,
+     13,
+     -1192
+    ],
+    [
+     83,
+     814,
+     174,
+     -1167
+    ]
+   ],
+   "walk_highest": [
+    [
+     328,
+     453,
+     143,
+     3990
+    ],
+    [
+     144,
+     494,
+     4,
+     3838
+    ],
+    [
+     120,
+     660,
+     37,
+     3650
+    ],
+    [
+     266,
+     660,
+     113,
+     3648
+    ],
+    [
+     278,
+     672,
+     252,
+     3469
+    ],
+    [
+     573,
+     246,
+     797,
+     3388
+    ],
+    [
+     875,
+     466,
+     45,
+     3291
+    ],
+    [
+     931,
+     407,
+     34,
+     3252
+    ]
+   ],
+   "blocked_median_pct": [
+    -1382.0,
+    -556.0,
+    -179.0,
+    1263.0
+   ],
+   "walk_median_pct": [
+    1889.0,
+    2561.0,
+    2843.0,
+    3335.0
+   ]
+  },
+  "D7": {
+   "D7a": {
+    "west_share": 0.3158,
+    "limit": 0.35
+   },
+   "D7b": {
+    "west_hard_share": 0.0936,
+    "limit": 0.14,
+    "runs_limit": 0
+   },
+   "D7c": {
+    "west_steep_share": 0.0487,
+    "limit": 0.06
+   }
+  },
+  "D8": {
+   "a_west_clusters": 0,
+   "b_west_max_cluster_hexes": 28,
+   "b_west_max_at": "546,352 (Mareotis 一带，原版无逻辑水的画水)",
+   "van": "710,493 lakes 贴花 34x20 全覆盖",
+   "balaton": "418,530 / 423,528 lakes 贴花 + 引擎水面"
+  }
+ },
+ "_source": "west (cols < 940) of zz_xiyu_x_east_v8.pack f8795ed3, byte-identical to vanilla; numbers recomputed every run in mapcheck.json",
+ "D8": {
+  "ready": true,
+  "drawn_frac": 0.5,
+  "min_cluster": 3,
+  "support_dilate": 1,
+  "max_count": 0,
+  "border": 8,
+  "b_min_cluster": 32
+ },
+ "D9": {
+  "ready": true,
+  "strad_min": 1000,
+  "window": 9,
+  "window_max": {
+   "flat": 2,
+   "steep": 5,
+   "water": 7
+  },
+  "coplanar_eps": 64,
+  "block": 8,
+  "border": 8,
+  "coplanar_max": 0.18,
+  "max_count": 0
+ }
+}

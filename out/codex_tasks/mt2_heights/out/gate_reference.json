@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "spec": {
+    "valley_window": 13,
+    "slope": "edge_median",
+    "slope_scale": 220,
+    "blend": "sum",
+    "art_type": "rock",
+    "art_weight": 1.5,
+    "distance": 12,
+    "cutoff": 2.2809715270996094
+  },
+  "box_bounds": {
+    "caucasus": [
+      675,
+      747,
+      388,
+      428
+    ],
+    "alps": [
+      261,
+      345,
+      443,
+      498
+    ],
+    "thrace": [
+      461,
+      512,
+      372,
+      398
+    ],
+    "pannonia": [
+      406,
+      449,
+      430,
+      458
+    ]
+  },
+  "boxes": {
+    "caucasus": {
+      "blocked": 624,
+      "walk": 1913,
+      "blocked_low": 48,
+      "walk_high": 392,
+      "blocked_low_pct": 7.6923076923076925,
+      "walk_high_pct": 20.491374803972818,
+      "wetland_art": 0,
+      "source_forest": 129,
+      "source_wetland": 0,
+      "source_river": 0,
+      "source_coastal_cliff": 24,
+      "bridge_cliffs": 0,
+      "wet_land_region": 7,
+      "terra_incognita": 0
+    },
+    "alps": {
+      "blocked": 1685,
+      "walk": 2471,
+      "blocked_low": 341,
+      "walk_high": 565,
+      "blocked_low_pct": 20.237388724035608,
+      "walk_high_pct": 22.865236746256578,
+      "wetland_art": 0,
+      "source_forest": 485,
+      "source_wetland": 0,
+      "source_river": 0,
+      "source_coastal_cliff": 8,
+      "bridge_cliffs": 0,
+      "wet_land_region": 24,
+      "terra_incognita": 0
+    },
+    "thrace": {
+      "blocked": 209,
+      "walk": 1024,
+      "blocked_low": 47,
+      "walk_high": 144,
+      "blocked_low_pct": 22.48803827751196,
+      "walk_high_pct": 14.0625,
+      "wetland_art": 0,
+      "source_forest": 112,
+      "source_wetland": 0,
+      "source_river": 0,
+      "source_coastal_cliff": 0,
+      "bridge_cliffs": 0,
+      "wet_land_region": 2,
+      "terra_incognita": 0
+    },
+    "pannonia": {
+      "blocked": 60,
+      "walk": 969,
+      "blocked_low": 6,
+      "walk_high": 8,
+      "blocked_low_pct": 10.0,
+      "walk_high_pct": 0.8255933952528379,
+      "wetland_art": 0,
+      "source_forest": 131,
+      "source_wetland": 0,
+      "source_river": 0,
+      "source_coastal_cliff": 13,
+      "bridge_cliffs": 0,
+      "wet_land_region": 10,
+      "terra_incognita": 0
+    }
+  },
+  "limits": {
+    "blocked_low_pct": {
+      "box": "thrace",
+      "pct": 22.48803827751196
+    },
+    "walk_high_pct": {
+      "box": "alps",
+      "pct": 22.865236746256578
+    }
+  },
+  "reference_logic_hex_sha256": "17f93e90e9024f6693e373d1145af9443a41f429055bd36e037a32fdea2c36c5"
+}

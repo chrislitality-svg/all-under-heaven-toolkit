@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+# never commit game data or build outputs
+*.pack
+*.esf
+*.dds
+*.npy
+*.npz
+*.hex
+*.ppd
+*.pbd
+*.ptd
+*.dylib
+*.dll
+out/**/work/
+out/**/cand*/
+out/**/run_*/
+*.log
+.DS_Store
+# local secrets
+.env
+*.key

@@ -1,0 +1,93 @@
+{
+ "gaul": {
+  "nongrass_per_1k": 123.2,
+  "grass_per_1k": 27.8,
+  "dark_pct_nongrass": 18.0,
+  "tree_hex_share": 0.412,
+  "clumps_per_tree_hex": 1.2
+ },
+ "balkans": {
+  "nongrass_per_1k": 92.7,
+  "grass_per_1k": 26.8,
+  "dark_pct_nongrass": 4.5,
+  "tree_hex_share": 0.356,
+  "clumps_per_tree_hex": 1.03
+ },
+ "italy": {
+  "nongrass_per_1k": 86.6,
+  "grass_per_1k": 12.7,
+  "dark_pct_nongrass": 0.0,
+  "tree_hex_share": 0.326,
+  "clumps_per_tree_hex": 1.05
+ },
+ "anatolia": {
+  "nongrass_per_1k": 120.1,
+  "grass_per_1k": 6.3,
+  "dark_pct_nongrass": 0.0,
+  "tree_hex_share": 0.473,
+  "clumps_per_tree_hex": 1.02
+ },
+ "germania": {
+  "nongrass_per_1k": 119.4,
+  "grass_per_1k": 30.9,
+  "dark_pct_nongrass": 43.2,
+  "tree_hex_share": 0.435,
+  "clumps_per_tree_hex": 1.1
+ },
+ "britain": {
+  "nongrass_per_1k": 70.2,
+  "grass_per_1k": 33.6,
+  "dark_pct_nongrass": 0.0,
+  "tree_hex_share": 0.215,
+  "clumps_per_tree_hex": 1.23
+ },
+ "taiga_baltic": {
+  "nongrass_per_1k": 111.6,
+  "grass_per_1k": 21.2,
+  "dark_pct_nongrass": 100.0,
+  "tree_hex_share": 0.399,
+  "clumps_per_tree_hex": 1.12
+ },
+ "taiga_russia": {
+  "nongrass_per_1k": 90.8,
+  "grass_per_1k": 34.5,
+  "dark_pct_nongrass": 100.0,
+  "tree_hex_share": 0.31,
+  "clumps_per_tree_hex": 1.17
+ },
+ "scandinavia": {
+  "nongrass_per_1k": 83.2,
+  "grass_per_1k": 25.7,
+  "dark_pct_nongrass": 100.0,
+  "tree_hex_share": 0.291,
+  "clumps_per_tree_hex": 1.14
+ },
+ "steppe": {
+  "nongrass_per_1k": 34.0,
+  "grass_per_1k": 40.1,
+  "dark_pct_nongrass": 68.8,
+  "tree_hex_share": 0.124,
+  "clumps_per_tree_hex": 1.08
+ },
+ "desert": {
+  "nongrass_per_1k": 0.5,
+  "grass_per_1k": 1.1,
+  "dark_pct_nongrass": 0.0,
+  "tree_hex_share": 0.002,
+  "clumps_per_tree_hex": 1.0
+ },
+ "iran_plateau": {
+  "nongrass_per_1k": 36.6,
+  "grass_per_1k": 2.0,
+  "dark_pct_nongrass": 0.0,
+  "tree_hex_share": 0.134,
+  "clumps_per_tree_hex": 1.09
+ },
+ "caucasus": {
+  "nongrass_per_1k": 107.5,
+  "grass_per_1k": 19.1,
+  "dark_pct_nongrass": 53.1,
+  "tree_hex_share": 0.412,
+  "clumps_per_tree_hex": 1.04
+ }
+}

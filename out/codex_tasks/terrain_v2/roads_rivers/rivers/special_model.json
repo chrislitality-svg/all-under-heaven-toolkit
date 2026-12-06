@@ -1,0 +1,513 @@
+{
+ "endpiece": {
+  "l": [
+   0.5,
+   2.0,
+   0,
+   -1
+  ],
+  "r": [
+   1.5,
+   2.0,
+   0,
+   -1
+  ]
+ },
+ "crossing_b4": "none",
+ "token_fit": {
+  "lbl": [
+   0.0,
+   1.5,
+   1,
+   0
+  ]
+ },
+ "junction": [
+  [
+   0.0,
+   0.5,
+   1,
+   0
+  ],
+  [
+   2.0,
+   0.5,
+   -1,
+   0
+  ],
+  [
+   1.5,
+   2.0,
+   0,
+   -1
+  ]
+ ],
+ "junction_name_read_met": [
+  227,
+  681
+ ],
+ "crossing_states": [
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lb_rt_crossing_rb_lt\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lb_rt_crossing_rb_lt\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lb_rt_crossing_rb_lt\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lb_rt_crossing_rb_lt\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   36
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tl\\aa",
+   132
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_lbl_rb_crossing_bl_tr\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_bl_rt_road_rb_lt\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_bl_rt_road_rb_lt\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tl\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tl\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tl\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tl\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tr\\aa",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tr\\aa",
+   36
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tr\\aa",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_bl_tr\\aa",
+   132
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_br_tl\\aa",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_br_tl\\aa",
+   36
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_br_tl\\aa",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_br_tl\\aa",
+   132
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_rb_tl\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_rb_tl\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_rb_tl\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lb_rt_road_rb_tl\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_rt\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_rt\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_rt\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_rt\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_tr\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_tr\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_tr\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_bl_tr\\aa",
+   68
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_lb_rt\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_lb_rt\\aa",
+   20
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_lb_rt\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\river_crossing\\2x2_riv_lt_rb_road_lb_rt\\aa",
+   68
+  ]
+ ],
+ "crossing_names": [
+  "2x2_lb_rt_crossing_rb_lt",
+  "2x2_lbl_rb_crossing_bl_tl",
+  "2x2_lbl_rb_crossing_bl_tr",
+  "2x2_riv_bl_rt_road_rb_lt",
+  "2x2_riv_lb_rt_road_bl_tl",
+  "2x2_riv_lb_rt_road_bl_tr",
+  "2x2_riv_lb_rt_road_br_tl",
+  "2x2_riv_lb_rt_road_rb_tl",
+  "2x2_riv_lt_rb_road_bl_rt",
+  "2x2_riv_lt_rb_road_bl_tr",
+  "2x2_riv_lt_rb_road_lb_rt"
+ ],
+ "road_states": [
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\aa",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\aa",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\bb",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\bb",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\bb",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\bb",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\aa",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\aa",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\bb",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\bb",
+   32
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\bb",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\bb",
+   128
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_junction_br_tl_tr\\aa",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_junction_br_tl_tr\\aa",
+   64
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_junction_br_tl_tr\\bb",
+   16
+  ],
+  [
+   "terrain\\tiles\\campaign\\roads_climate\\2x2_junction_br_tl_tr\\bb",
+   64
+  ]
+ ],
+ "variants": {
+  "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\aa": 121,
+  "terrain\\tiles\\campaign\\roads_climate\\2x2_junction_br_tl_tr\\bb": 117,
+  "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_l\\bb": 111,
+  "terrain\\tiles\\campaign\\roads_climate\\2x2_junction_br_tl_tr\\aa": 110,
+  "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\aa": 100,
+  "terrain\\tiles\\campaign\\roads_climate\\2x2_endpiece_r\\bb": 75
+ },
+ "fit_tile_list": "out/codex_tasks/terrain_v2/roads_rivers/cand_r2/work/base.tile_list",
+ "fit_vanilla_cols": "< 1880",
+ "fit": {
+  "endpiece": {
+   "l": {
+    "port": [
+     0.5,
+     2.0,
+     0,
+     -1
+    ],
+    "pieces": 232,
+    "matched": 224
+   },
+   "r": {
+    "port": [
+     1.5,
+     2.0,
+     0,
+     -1
+    ],
+    "pieces": 175,
+    "matched": 163
+   }
+  },
+  "crossing_b4": {
+   "none": {
+    "river_ports": 358,
+    "river_met": 357,
+    "road_ports": 358,
+    "road_met": 353
+   },
+   "mx_pre": {
+    "river_ports": 358,
+    "river_met": 185,
+    "road_ports": 358,
+    "road_met": 177
+   },
+   "my_pre": {
+    "river_ports": 358,
+    "river_met": 177,
+    "road_ports": 358,
+    "road_met": 210
+   },
+   "mx_post": {
+    "river_ports": 358,
+    "river_met": 181,
+    "road_ports": 358,
+    "road_met": 181
+   },
+   "my_post": {
+    "river_ports": 358,
+    "river_met": 181,
+    "road_ports": 358,
+    "road_met": 206
+   }
+  },
+  "crossing_image_name_agree": [
+   142,
+   179
+  ],
+  "rates": {
+   "crossing_river": {
+    "68": [
+     68,
+     68
+    ],
+    "128": [
+     19,
+     20
+    ],
+    "36": [
+     16,
+     16
+    ],
+    "132": [
+     24,
+     24
+    ],
+    "32": [
+     42,
+     42
+    ],
+    "16": [
+     56,
+     56
+    ],
+    "64": [
+     60,
+     60
+    ],
+    "20": [
+     72,
+     72
+    ],
+    "all": [
+     357,
+     358,
+     0.997
+    ]
+   },
+   "crossing_road": {
+    "68": [
+     66,
+     68
+    ],
+    "128": [
+     20,
+     20
+    ],
+    "36": [
+     16,
+     16
+    ],
+    "132": [
+     24,
+     24
+    ],
+    "32": [
+     42,
+     42
+    ],
+    "16": [
+     56,
+     56
+    ],
+    "64": [
+     60,
+     60
+    ],
+    "20": [
+     72,
+     72
+    ],
+    "all": [
+     356,
+     358,
+     0.994
+    ]
+   },
+   "endpiece": {
+    "128": [
+     123,
+     123
+    ],
+    "16": [
+     78,
+     78
+    ],
+    "32": [
+     133,
+     133
+    ],
+    "64": [
+     73,
+     73
+    ],
+    "all": [
+     407,
+     407,
+     1.0
+    ]
+   },
+   "junction": {
+    "64": [
+     360,
+     360
+    ],
+    "16": [
+     321,
+     321
+    ],
+    "all": [
+     681,
+     681,
+     1.0
+    ]
+   },
+   "road_straight": {
+    "0": [
+     16397,
+     16398
+    ],
+    "all": [
+     16397,
+     16398,
+     1.0
+    ]
+   }
+  }
+ }
+}

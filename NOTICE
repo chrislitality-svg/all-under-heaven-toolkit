@@ -1,0 +1,23 @@
+All Under Heaven (天下大同) Toolkit — third-party notices
+
+1. CampaignMapToolkit / CAIME
+   https://github.com/TW-Campaign-Map-Modding-Team/CampaignMapToolkit
+   Copyright (c) 2026 Campaign Map Toolkit Team
+   CampaignMapToolkit Non-Commercial Open Source License, Version 1.0 (full text in LICENSE).
+
+   The following files port, or follow the file layouts of, CAIME exporters and readers:
+     pytools/t2_ppd.py              PathfindingExporter (pathfinding.ppd)
+     pytools/t3_borders_trade.py    BordersExporter, TradeRoutesProcessor / TradeRoutesWriter
+     pytools/t4_lookup.py           LookupImageExporter (+ TGASharpLib byte layout)
+     pytools/hexbuild.py            map.hex assembly (CAIME v15 layout)
+     s0/tools/maphex.py             MapHexFile layout
+     pytools/t1_mapdata.py, pytools/dynres.py, tools/ppd_ext.py,
+     out/codex_tasks/c42_editor_v2/out/source/*, out/codex_tasks/terrain_v2/roads_rivers/borders/border_art.py
+                                    use or reference the above
+
+2. RPFM — https://github.com/Frodo45127/rpfm — MIT License, Copyright (c) 2017-2026 Ismael Gutiérrez González
+   Used as an external tool (tools/rpfm_mcp.py talks to a running RPFM server). pytools/hlp.py cross-checked its
+   HLP layout against rpfm_extensions; no RPFM code is included.
+
+3. Total War: ATTILA is a trademark of The Creative Assembly / SEGA; the macOS version is by Feral Interactive.
+   This is an unofficial fan project, not affiliated with or endorsed by them. No game files are included.

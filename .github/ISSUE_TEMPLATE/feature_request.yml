@@ -1,0 +1,8 @@
+name: Idea or improvement
+description: Suggest a new step, gate, format tool or doc
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: The idea, description: "What problem it solves, and how you would check it worked." }
+    validations: { required: true }

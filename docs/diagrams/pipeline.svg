@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" font-family="Helvetica, Arial, 'PingFang SC', sans-serif">
+  <title>All Under Heaven campaign-map pipeline</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b4f2a"/>
+    </marker>
+    <linearGradient id="silk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7efdc"/><stop offset="1" stop-color="#efe2c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="640" rx="18" fill="url(#silk)"/>
+  <text x="600" y="44" text-anchor="middle" font-size="26" font-weight="700" fill="#3b2a14">Campaign-map pipeline · 战役地图流水线</text>
+  <text x="600" y="70" text-anchor="middle" font-size="14" fill="#6b4f2a">every step: pack in → pack out · deterministic · sha256-pinned inputs · gated before a human looks</text>
+
+  <!-- inputs -->
+  <g font-size="14" fill="#3b2a14">
+    <rect x="30" y="110" width="200" height="120" rx="12" fill="#fff8e8" stroke="#a88a55" stroke-width="2"/>
+    <text x="130" y="138" text-anchor="middle" font-weight="700">Your game install</text>
+    <text x="130" y="162" text-anchor="middle">vanilla packs (read only)</text>
+    <text x="130" y="182" text-anchor="middle">never redistributed</text>
+    <text x="130" y="210" text-anchor="middle" fill="#8a2b1d">west half = the ruler</text>
+
+    <rect x="30" y="260" width="200" height="120" rx="12" fill="#fff8e8" stroke="#a88a55" stroke-width="2"/>
+    <text x="130" y="288" text-anchor="middle" font-weight="700">Design tables</text>
+    <text x="130" y="312" text-anchor="middle">regions · rivers · roads</text>
+    <text x="130" y="332" text-anchor="middle">passes · lakes · wonders</text>
+    <text x="130" y="360" text-anchor="middle" fill="#8a2b1d">CSV / JSON, reviewed</text>
+  </g>
+
+  <!-- logic layer -->
+  <rect x="270" y="100" width="300" height="290" rx="14" fill="#e9dcc0" stroke="#6b4f2a" stroke-width="2"/>
+  <text x="420" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#3b2a14">Logic layer · 逻辑层</text>
+  <g font-size="13" fill="#3b2a14">
+    <rect x="290" y="142" width="260" height="36" rx="8" fill="#fffaf0" stroke="#a88a55"/>
+    <text x="420" y="165" text-anchor="middle">hexbuild · maphex — paint map.hex</text>
+    <rect x="290" y="186" width="260" height="36" rx="8" fill="#fffaf0" stroke="#a88a55"/>
+    <text x="420" y="209" text-anchor="middle">T1 map_data.esf (regions, adjacency)</text>
+    <rect x="290" y="230" width="260" height="36" rx="8" fill="#fffaf0" stroke="#a88a55"/>
+    <text x="420" y="253" text-anchor="middle">T2 pathfinding.ppd · hlp_data.esf</text>
+    <rect x="290" y="274" width="260" height="36" rx="8" fill="#fffaf0" stroke="#a88a55"/>
+    <text x="420" y="297" text-anchor="middle">T3 borders.pbd · trade_routes.ptd</text>
+    <rect x="290" y="318" width="260" height="36" rx="8" fill="#fffaf0" stroke="#a88a55"/>
+    <text x="420" y="341" text-anchor="middle">T4 lookup TGA · dynamic_resources</text>
+    <text x="420" y="377" text-anchor="middle" fill="#6b4f2a" font-size="12">byte-exact round trips vs retail files</text>
+  </g>
+
+  <!-- art layer -->
+  <rect x="610" y="100" width="330" height="290" rx="14" fill="#e3e9d6" stroke="#4f6b2a" stroke-width="2"/>
+  <text x="775" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#2a3b14">Terrain v2 · 地形层 (ordered slots)</text>
+  <g font-size="13" fill="#2a3b14">
+    <rect x="630" y="142" width="290" height="32" rx="8" fill="#fbfff4" stroke="#7d9a55"/>
+    <text x="775" y="163" text-anchor="middle">① heights — valleys first, ranges between</text>
+    <rect x="630" y="180" width="290" height="32" rx="8" fill="#fbfff4" stroke="#7d9a55"/>
+    <text x="775" y="201" text-anchor="middle">② derive — normals, LQ, decals, re-ground</text>
+    <rect x="630" y="218" width="290" height="32" rx="8" fill="#fbfff4" stroke="#7d9a55"/>
+    <text x="775" y="239" text-anchor="middle">③ water · banks · fords</text>
+    <rect x="630" y="256" width="290" height="32" rx="8" fill="#fbfff4" stroke="#7d9a55"/>
+    <text x="775" y="277" text-anchor="middle">④ roads + rivers (Dijkstra, downhill trees)</text>
+    <rect x="630" y="294" width="290" height="32" rx="8" fill="#fbfff4" stroke="#7d9a55"/>
+    <text x="775" y="315" text-anchor="middle">⑤ look — forest · ground · snow · sea</text>
+    <rect x="630" y="332" width="290" height="32" rx="8" fill="#fbfff4" stroke="#7d9a55"/>
+    <text x="775" y="353" text-anchor="middle">⑥ ONE logic regen (ppd, map_data, HLP)</text>
+  </g>
+
+  <!-- gates -->
+  <rect x="980" y="100" width="190" height="290" rx="14" fill="#f3d9cf" stroke="#8a2b1d" stroke-width="2"/>
+  <text x="1075" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#5a1a10">Gates · 闸门</text>
+  <g font-size="13" fill="#5a1a10">
+    <text x="1075" y="158" text-anchor="middle">per-step self-gates</text>
+    <text x="1075" y="180" text-anchor="middle">G1 members untouched</text>
+    <text x="1075" y="200" text-anchor="middle">G2 west byte-identical</text>
+    <text x="1075" y="230" text-anchor="middle" font-weight="700">mapcheck D1–D9</text>
+    <text x="1075" y="252" text-anchor="middle">snow on desert · jagged</text>
+    <text x="1075" y="272" text-anchor="middle">coast · fragments · cliffs</text>
+    <text x="1075" y="292" text-anchor="middle">floating props · misleading</text>
+    <text x="1075" y="312" text-anchor="middle">relief · edges · lakes · z-fight</text>
+    <text x="1075" y="342" text-anchor="middle" font-weight="700">compare.py</text>
+    <text x="1075" y="362" text-anchor="middle">NOT_WORSE vs base</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#6b4f2a" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M230,170 C250,170 250,200 268,200"/>
+    <path d="M230,320 C250,320 250,290 268,290"/>
+    <path d="M570,245 L606,245"/>
+    <path d="M940,245 L976,245"/>
+  </g>
+
+  <!-- bottom band -->
+  <rect x="30" y="420" width="1140" height="190" rx="14" fill="#fffaf0" stroke="#a88a55" stroke-width="2"/>
+  <text x="600" y="450" text-anchor="middle" font-size="17" font-weight="700" fill="#3b2a14">Release path · 发布路径</text>
+  <g font-size="14" fill="#3b2a14">
+    <rect x="60" y="472" width="220" height="60" rx="10" fill="#e9dcc0"/>
+    <text x="170" y="498" text-anchor="middle" font-weight="700">candidate pack</text>
+    <text x="170" y="518" text-anchor="middle">sha8 in its name and log</text>
+    <rect x="330" y="472" width="220" height="60" rx="10" fill="#f3d9cf"/>
+    <text x="440" y="498" text-anchor="middle" font-weight="700">offline gates</text>
+    <text x="440" y="518" text-anchor="middle">fail → step reverted</text>
+    <rect x="600" y="472" width="220" height="60" rx="10" fill="#e3e9d6"/>
+    <text x="710" y="498" text-anchor="middle" font-weight="700">scripted game test</text>
+    <text x="710" y="518" text-anchor="middle">load · turn · battle · siege</text>
+    <rect x="870" y="472" width="260" height="60" rx="10" fill="#dfe6ef"/>
+    <text x="1000" y="498" text-anchor="middle" font-weight="700">human eyes, same camera</text>
+    <text x="1000" y="518" text-anchor="middle">next to vanilla</text>
+  </g>
+  <g stroke="#6b4f2a" stroke-width="2.5" fill="none" marker-end="url(#a)">
+    <path d="M280,502 L326,502"/><path d="M550,502 L596,502"/><path d="M820,502 L866,502"/>
+  </g>
+  <text x="600" y="580" text-anchor="middle" font-size="13" fill="#6b4f2a">Offline green ≠ in-game green: every "fixed" is confirmed in the game before it ships.</text>
+</svg>

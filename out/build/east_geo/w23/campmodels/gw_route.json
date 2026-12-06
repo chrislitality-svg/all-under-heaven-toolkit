@@ -1,0 +1,356 @@
+{
+ "about": "長城 campaign line as it stood around 395 AD: the Qin/Han frontier walls (秦漢故塞) and the Han Hexi wall (漢河西塞). Waypoints are [lat, lon], approximate, from the surveyed line (國家文物局長城資源調查 summaries; 《史記·匈奴列傳》《漢書·匈奴傳》 for the course). Not drawn: the Han outer walls in Mongolia (光祿塞, long lost by 395), the Northern Wei wall of 423 (赤城—五原) and 446 (畿上塞圍), every Ming wall. state = share of standing pieces; the rest are ruin pieces, and gaps are left at rivers, lakes, steep slopes and towns.",
+ "sections": [
+  {
+   "key": "qin_zhaowang",
+   "zh": "秦昭王長城（隴西—北地—上郡）",
+   "kind": "earth",
+   "standing": 0.5,
+   "pts": [
+    [
+     34.43,
+     104.03
+    ],
+    [
+     35.05,
+     104.45
+    ],
+    [
+     35.55,
+     105.2
+    ],
+    [
+     36.02,
+     106.2
+    ],
+    [
+     36.55,
+     106.95
+    ],
+    [
+     36.85,
+     107.45
+    ],
+    [
+     37.2,
+     108.05
+    ],
+    [
+     37.62,
+     108.7
+    ],
+    [
+     38.05,
+     109.35
+    ],
+    [
+     38.55,
+     109.95
+    ],
+    [
+     39.1,
+     110.55
+    ],
+    [
+     39.7,
+     110.95
+    ],
+    [
+     40.2,
+     111.2
+    ]
+   ]
+  },
+  {
+   "key": "yinshan_west",
+   "zh": "蒙恬所築陰山塞（高闕—九原）",
+   "kind": "earth",
+   "standing": 0.45,
+   "pts": [
+    [
+     41.25,
+     106.95
+    ],
+    [
+     41.15,
+     107.7
+    ],
+    [
+     41.0,
+     108.5
+    ],
+    [
+     40.85,
+     109.3
+    ],
+    [
+     40.8,
+     110.0
+    ],
+    [
+     40.85,
+     110.7
+    ]
+   ]
+  },
+  {
+   "key": "yinshan_east",
+   "zh": "趙、秦陰山塞（雲中—代）",
+   "kind": "earth",
+   "standing": 0.45,
+   "pts": [
+    [
+     40.85,
+     110.7
+    ],
+    [
+     40.95,
+     111.6
+    ],
+    [
+     41.0,
+     112.5
+    ],
+    [
+     41.0,
+     113.2
+    ],
+    [
+     40.9,
+     113.9
+    ],
+    [
+     41.05,
+     114.6
+    ],
+    [
+     41.4,
+     115.3
+    ],
+    [
+     41.65,
+     115.8
+    ]
+   ]
+  },
+  {
+   "key": "yan_north",
+   "zh": "燕秦漢北塞（上谷—漁陽—右北平—遼西）",
+   "kind": "earth",
+   "standing": 0.45,
+   "pts": [
+    [
+     41.65,
+     115.8
+    ],
+    [
+     41.9,
+     116.6
+    ],
+    [
+     42.0,
+     117.5
+    ],
+    [
+     42.15,
+     118.3
+    ],
+    [
+     42.25,
+     118.95
+    ],
+    [
+     42.3,
+     119.8
+    ],
+    [
+     42.1,
+     120.8
+    ],
+    [
+     42.05,
+     121.7
+    ],
+    [
+     42.35,
+     122.5
+    ]
+   ]
+  },
+  {
+   "key": "liaodong",
+   "zh": "遼東塞（遼河—鴨綠江）",
+   "kind": "earth",
+   "standing": 0.4,
+   "pts": [
+    [
+     42.35,
+     122.5
+    ],
+    [
+     42.15,
+     123.3
+    ],
+    [
+     41.9,
+     124.0
+    ],
+    [
+     41.4,
+     124.5
+    ],
+    [
+     40.75,
+     124.8
+    ],
+    [
+     40.25,
+     124.45
+    ]
+   ]
+  },
+  {
+   "key": "hexi_east",
+   "zh": "漢河西塞（令居—武威—張掖）",
+   "kind": "hexi",
+   "standing": 0.55,
+   "pts": [
+    [
+     36.7,
+     103.3
+    ],
+    [
+     37.25,
+     102.95
+    ],
+    [
+     37.9,
+     102.75
+    ],
+    [
+     38.4,
+     102.2
+    ],
+    [
+     38.75,
+     101.2
+    ],
+    [
+     39.05,
+     100.45
+    ],
+    [
+     39.4,
+     99.8
+    ]
+   ]
+  },
+  {
+   "key": "hexi_west",
+   "zh": "漢河西塞（酒泉—敦煌—玉門）",
+   "kind": "hexi",
+   "standing": 0.55,
+   "pts": [
+    [
+     39.4,
+     99.8
+    ],
+    [
+     39.85,
+     99.05
+    ],
+    [
+     40.15,
+     98.3
+    ],
+    [
+     40.3,
+     97.5
+    ],
+    [
+     40.45,
+     96.6
+    ],
+    [
+     40.5,
+     95.8
+    ],
+    [
+     40.35,
+     95.0
+    ],
+    [
+     40.3,
+     94.4
+    ],
+    [
+     40.35,
+     93.86
+    ],
+    [
+     40.4,
+     93.3
+    ]
+   ]
+  },
+  {
+   "key": "juyan",
+   "zh": "居延塞（弱水）",
+   "kind": "hexi",
+   "standing": 0.45,
+   "pts": [
+    [
+     40.15,
+     98.95
+    ],
+    [
+     40.6,
+     99.3
+    ],
+    [
+     41.1,
+     99.9
+    ],
+    [
+     41.55,
+     100.5
+    ],
+    [
+     41.9,
+     101.0
+    ]
+   ]
+  }
+ ],
+ "passes": [
+  {
+   "key": "yumenguan",
+   "zh": "玉門關",
+   "lat": 40.35,
+   "lon": 93.86,
+   "note": "小方盤城 type square fort"
+  },
+  {
+   "key": "yangguan",
+   "zh": "陽關",
+   "lat": 39.93,
+   "lon": 94.06,
+   "note": "south of the line, guards the southern road"
+  },
+  {
+   "key": "gaoque",
+   "zh": "高闕",
+   "lat": 41.25,
+   "lon": 106.95,
+   "note": "west end of the Yinshan wall, a pass through the 狼山"
+  },
+  {
+   "key": "juyongsai",
+   "zh": "居庸塞",
+   "lat": 40.29,
+   "lon": 116.07,
+   "note": "Han 居庸關 (inner pass, not on the outer line)"
+  }
+ ],
+ "beacons": "one beacon (烽燧) about every 3 wall pieces on the inner side; along the Hexi wall every 2 pieces (its beacons stand closer, about 5 km apart)"
+}

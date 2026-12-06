@@ -1,0 +1,522 @@
+{
+ "gaul": {
+  "windows": [
+   {
+    "canopy": 0.445,
+    "patches": 14,
+    "largest_share": 0.484,
+    "share_in_ge50": 0.938,
+    "nn_median": 0.831,
+    "trees_per_canopy_hex": 1.15,
+    "species_block": 0.788,
+    "groups": {
+     "B": 0.52,
+     "C": 0.25,
+     "M": 0.23
+    }
+   },
+   {
+    "canopy": 0.471,
+    "patches": 25,
+    "largest_share": 0.292,
+    "share_in_ge50": 0.929,
+    "nn_median": 0.832,
+    "trees_per_canopy_hex": 1.2,
+    "species_block": 1.0,
+    "groups": {
+     "B": 1.0
+    }
+   },
+   {
+    "canopy": 0.46,
+    "patches": 16,
+    "largest_share": 0.285,
+    "share_in_ge50": 0.977,
+    "nn_median": 0.822,
+    "trees_per_canopy_hex": 1.19,
+    "species_block": 1.0,
+    "groups": {
+     "B": 1.0
+    }
+   }
+  ],
+  "canopy": 0.459,
+  "share_in_ge50": 0.948,
+  "largest_share": 0.354,
+  "nn_median": 0.828,
+  "trees_per_canopy_hex": 1.18,
+  "species_block": 0.929
+ },
+ "balkans": {
+  "windows": [
+   {
+    "canopy": 0.341,
+    "patches": 17,
+    "largest_share": 0.327,
+    "share_in_ge50": 0.941,
+    "nn_median": 0.856,
+    "trees_per_canopy_hex": 1.06,
+    "species_block": 0.771,
+    "groups": {
+     "B": 0.4,
+     "C": 0.04,
+     "M": 0.04,
+     "W": 0.51
+    }
+   },
+   {
+    "canopy": 0.389,
+    "patches": 11,
+    "largest_share": 0.315,
+    "share_in_ge50": 0.967,
+    "nn_median": 0.839,
+    "trees_per_canopy_hex": 1.03,
+    "species_block": 0.738,
+    "groups": {
+     "B": 0.12,
+     "W": 0.88
+    }
+   },
+   {
+    "canopy": 0.319,
+    "patches": 18,
+    "largest_share": 0.503,
+    "share_in_ge50": 0.908,
+    "nn_median": 0.853,
+    "trees_per_canopy_hex": 1.07,
+    "species_block": 0.695,
+    "groups": {
+     "B": 0.12,
+     "C": 0.05,
+     "M": 0.08,
+     "W": 0.74
+    }
+   }
+  ],
+  "canopy": 0.35,
+  "share_in_ge50": 0.939,
+  "largest_share": 0.382,
+  "nn_median": 0.849,
+  "trees_per_canopy_hex": 1.053,
+  "species_block": 0.735
+ },
+ "italy": {
+  "windows": [
+   {
+    "canopy": 0.302,
+    "patches": 13,
+    "largest_share": 0.828,
+    "share_in_ge50": 0.918,
+    "nn_median": 0.831,
+    "trees_per_canopy_hex": 1.03,
+    "species_block": 0.857,
+    "groups": {
+     "B": 0.12,
+     "W": 0.88
+    }
+   },
+   {
+    "canopy": 0.342,
+    "patches": 16,
+    "largest_share": 0.84,
+    "share_in_ge50": 0.937,
+    "nn_median": 0.83,
+    "trees_per_canopy_hex": 1.07,
+    "species_block": 0.725,
+    "groups": {
+     "B": 0.13,
+     "W": 0.87
+    }
+   }
+  ],
+  "canopy": 0.322,
+  "share_in_ge50": 0.927,
+  "largest_share": 0.834,
+  "nn_median": 0.831,
+  "trees_per_canopy_hex": 1.05,
+  "species_block": 0.791
+ },
+ "anatolia": {
+  "windows": [
+   {
+    "canopy": 0.413,
+    "patches": 6,
+    "largest_share": 0.732,
+    "share_in_ge50": 0.98,
+    "nn_median": 0.824,
+    "trees_per_canopy_hex": 1.03,
+    "species_block": 0.752,
+    "groups": {
+     "B": 0.09,
+     "W": 0.91
+    }
+   },
+   {
+    "canopy": 0.562,
+    "patches": 8,
+    "largest_share": 0.931,
+    "share_in_ge50": 0.931,
+    "nn_median": 0.827,
+    "trees_per_canopy_hex": 1.03,
+    "species_block": 0.835,
+    "groups": {
+     "B": 0.05,
+     "W": 0.95
+    }
+   }
+  ],
+  "canopy": 0.488,
+  "share_in_ge50": 0.956,
+  "largest_share": 0.832,
+  "nn_median": 0.825,
+  "trees_per_canopy_hex": 1.03,
+  "species_block": 0.793
+ },
+ "germania": {
+  "windows": [
+   {
+    "canopy": 0.477,
+    "patches": 15,
+    "largest_share": 0.595,
+    "share_in_ge50": 0.935,
+    "nn_median": 0.829,
+    "trees_per_canopy_hex": 1.14,
+    "species_block": 0.905,
+    "groups": {
+     "B": 0.86,
+     "C": 0.05,
+     "M": 0.09
+    }
+   },
+   {
+    "canopy": 0.466,
+    "patches": 11,
+    "largest_share": 0.953,
+    "share_in_ge50": 0.953,
+    "nn_median": 0.825,
+    "trees_per_canopy_hex": 1.13,
+    "species_block": 0.623,
+    "groups": {
+     "B": 0.27,
+     "C": 0.37,
+     "M": 0.36
+    }
+   },
+   {
+    "canopy": 0.445,
+    "patches": 16,
+    "largest_share": 0.392,
+    "share_in_ge50": 0.959,
+    "nn_median": 0.84,
+    "trees_per_canopy_hex": 1.11,
+    "species_block": 0.804,
+    "groups": {
+     "B": 0.62,
+     "C": 0.22,
+     "M": 0.16
+    }
+   }
+  ],
+  "canopy": 0.463,
+  "share_in_ge50": 0.949,
+  "largest_share": 0.647,
+  "nn_median": 0.831,
+  "trees_per_canopy_hex": 1.127,
+  "species_block": 0.777
+ },
+ "britain": {
+  "windows": [
+   {
+    "canopy": 0.249,
+    "patches": 26,
+    "largest_share": 0.745,
+    "share_in_ge50": 0.745,
+    "nn_median": 0.838,
+    "trees_per_canopy_hex": 1.2,
+    "species_block": 1.0,
+    "groups": {
+     "B": 1.0
+    }
+   },
+   {
+    "canopy": 0.285,
+    "patches": 24,
+    "largest_share": 0.73,
+    "share_in_ge50": 0.838,
+    "nn_median": 0.84,
+    "trees_per_canopy_hex": 1.2,
+    "species_block": 1.0,
+    "groups": {
+     "B": 1.0
+    }
+   }
+  ],
+  "canopy": 0.267,
+  "share_in_ge50": 0.791,
+  "largest_share": 0.738,
+  "nn_median": 0.839,
+  "trees_per_canopy_hex": 1.2,
+  "species_block": 1.0
+ },
+ "taiga_baltic": {
+  "windows": [
+   {
+    "canopy": 0.385,
+    "patches": 8,
+    "largest_share": 0.597,
+    "share_in_ge50": 0.973,
+    "nn_median": 0.829,
+    "trees_per_canopy_hex": 1.14,
+    "species_block": 0.71,
+    "groups": {
+     "C": 0.58,
+     "M": 0.42
+    }
+   },
+   {
+    "canopy": 0.464,
+    "patches": 10,
+    "largest_share": 0.575,
+    "share_in_ge50": 0.952,
+    "nn_median": 0.826,
+    "trees_per_canopy_hex": 1.14,
+    "species_block": 0.712,
+    "groups": {
+     "C": 0.38,
+     "M": 0.62
+    }
+   }
+  ],
+  "canopy": 0.424,
+  "share_in_ge50": 0.962,
+  "largest_share": 0.586,
+  "nn_median": 0.827,
+  "trees_per_canopy_hex": 1.14,
+  "species_block": 0.711
+ },
+ "taiga_russia": {
+  "windows": [
+   {
+    "canopy": 0.421,
+    "patches": 6,
+    "largest_share": 0.688,
+    "share_in_ge50": 0.987,
+    "nn_median": 0.803,
+    "trees_per_canopy_hex": 1.13,
+    "species_block": 0.777,
+    "groups": {
+     "C": 0.57,
+     "M": 0.43
+    }
+   },
+   {
+    "canopy": 0.28,
+    "patches": 14,
+    "largest_share": 0.817,
+    "share_in_ge50": 0.909,
+    "nn_median": 0.819,
+    "trees_per_canopy_hex": 1.22,
+    "species_block": 0.86,
+    "groups": {
+     "C": 0.5,
+     "M": 0.5
+    }
+   }
+  ],
+  "canopy": 0.351,
+  "share_in_ge50": 0.948,
+  "largest_share": 0.752,
+  "nn_median": 0.811,
+  "trees_per_canopy_hex": 1.175,
+  "species_block": 0.819
+ },
+ "scandinavia": {
+  "windows": [
+   {
+    "canopy": 0.412,
+    "patches": 4,
+    "largest_share": 0.803,
+    "share_in_ge50": 0.927,
+    "nn_median": 0.822,
+    "trees_per_canopy_hex": 1.14,
+    "species_block": 0.852,
+    "groups": {
+     "C": 0.74,
+     "M": 0.26
+    }
+   },
+   {
+    "canopy": 0.158,
+    "patches": 9,
+    "largest_share": 0.808,
+    "share_in_ge50": 0.808,
+    "nn_median": 0.839,
+    "trees_per_canopy_hex": 1.09,
+    "species_block": 0.644,
+    "groups": {
+     "C": 0.32,
+     "M": 0.68
+    }
+   }
+  ],
+  "canopy": 0.285,
+  "share_in_ge50": 0.868,
+  "largest_share": 0.806,
+  "nn_median": 0.831,
+  "trees_per_canopy_hex": 1.115,
+  "species_block": 0.748
+ },
+ "steppe": {
+  "windows": [
+   {
+    "canopy": 0.232,
+    "patches": 11,
+    "largest_share": 0.553,
+    "share_in_ge50": 0.952,
+    "nn_median": 0.829,
+    "trees_per_canopy_hex": 1.12,
+    "species_block": 0.385,
+    "groups": {
+     "B": 0.01,
+     "C": 0.49,
+     "M": 0.5
+    }
+   },
+   {
+    "canopy": 0.012,
+    "patches": 6,
+    "largest_share": 0.286,
+    "share_in_ge50": 0.0,
+    "nn_median": 0.909,
+    "trees_per_canopy_hex": 1.04,
+    "species_block": 1.0,
+    "groups": {
+     "M": 0.62,
+     "W": 0.38
+    }
+   },
+   {
+    "canopy": 0.163,
+    "patches": 17,
+    "largest_share": 0.839,
+    "share_in_ge50": 0.839,
+    "nn_median": 0.825,
+    "trees_per_canopy_hex": 1.12,
+    "species_block": 1.0,
+    "groups": {
+     "B": 0.93,
+     "M": 0.02,
+     "W": 0.04
+    }
+   }
+  ],
+  "canopy": 0.136,
+  "share_in_ge50": 0.597,
+  "largest_share": 0.559,
+  "nn_median": 0.854,
+  "trees_per_canopy_hex": 1.093,
+  "species_block": 0.795
+ },
+ "desert": {
+  "windows": [
+   {
+    "canopy": 0.0,
+    "land": 2500
+   },
+   {
+    "canopy": 0.005,
+    "patches": 5,
+    "largest_share": 0.308,
+    "share_in_ge50": 0.0,
+    "nn_median": 1.003,
+    "trees_per_canopy_hex": 0.92,
+    "species_block": 1.0,
+    "groups": {
+     "A": 1.0
+    }
+   }
+  ],
+  "canopy": 0.003,
+  "share_in_ge50": 0.0,
+  "largest_share": 0.154,
+  "nn_median": 0.501,
+  "trees_per_canopy_hex": 0.46,
+  "species_block": 0.5
+ },
+ "iran_plateau": {
+  "windows": [
+   {
+    "canopy": 0.28,
+    "patches": 23,
+    "largest_share": 0.457,
+    "share_in_ge50": 0.726,
+    "nn_median": 0.846,
+    "trees_per_canopy_hex": 1.13,
+    "species_block": 0.934,
+    "groups": {
+     "A": 0.21,
+     "B": 0.02,
+     "W": 0.76
+    }
+   },
+   {
+    "canopy": 0.018,
+    "patches": 10,
+    "largest_share": 0.378,
+    "share_in_ge50": 0.0,
+    "nn_median": 0.905,
+    "trees_per_canopy_hex": 0.98,
+    "species_block": 1.0,
+    "groups": {
+     "A": 1.0
+    }
+   }
+  ],
+  "canopy": 0.149,
+  "share_in_ge50": 0.363,
+  "largest_share": 0.417,
+  "nn_median": 0.875,
+  "trees_per_canopy_hex": 1.055,
+  "species_block": 0.967
+ },
+ "caucasus": {
+  "windows": [
+   {
+    "canopy": 0.452,
+    "patches": 6,
+    "largest_share": 0.507,
+    "share_in_ge50": 0.986,
+    "nn_median": 0.838,
+    "trees_per_canopy_hex": 1.09,
+    "species_block": 0.672,
+    "groups": {
+     "B": 0.03,
+     "C": 0.29,
+     "M": 0.2,
+     "W": 0.48
+    }
+   },
+   {
+    "canopy": 0.42,
+    "patches": 4,
+    "largest_share": 0.507,
+    "share_in_ge50": 0.99,
+    "nn_median": 0.833,
+    "trees_per_canopy_hex": 1.07,
+    "species_block": 0.683,
+    "groups": {
+     "B": 0.02,
+     "C": 0.29,
+     "M": 0.21,
+     "W": 0.48
+    }
+   }
+  ],
+  "canopy": 0.436,
+  "share_in_ge50": 0.988,
+  "largest_share": 0.507,
+  "nn_median": 0.835,
+  "trees_per_canopy_hex": 1.08,
+  "species_block": 0.677
+ }
+}

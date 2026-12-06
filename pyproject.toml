@@ -1,0 +1,37 @@
+[project]
+name = "all-under-heaven-toolkit"
+version = "0.1.0"
+description = "AI-assisted campaign-map pipeline and mod tooling for Total War: ATTILA (天下大同 / All Under Heaven)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "All Under Heaven contributors", email = "harrypotermac@gmail.com" }]
+keywords = ["total-war", "attila", "modding", "campaign-map", "procedural-terrain"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment :: Real Time Strategy",
+  "License :: Other/Proprietary License",
+]
+dependencies = ["numpy>=2.0,<3", "scipy>=1.13,<2", "pillow>=10.3,<12"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "ruff==0.8.6"]
+zh = ["opencc-python-reimplemented==0.1.7"]
+
+[project.urls]
+Homepage = "https://github.com/chrislitality-svg/all-under-heaven-toolkit"
+Issues = "https://github.com/chrislitality-svg/all-under-heaven-toolkit/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# Whole tree: only errors that are bugs (syntax errors, undefined names, invalid comparisons).
+# New code under tests/ is held to a stricter set in CI (see .github/workflows/ci.yml).
+select = ["E9", "F63", "F7", "F82"]

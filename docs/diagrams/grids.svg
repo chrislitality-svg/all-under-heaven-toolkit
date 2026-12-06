@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="Helvetica, Arial, 'PingFang SC', sans-serif">
+  <title>Four grids of one campaign map</title>
+  <rect width="1200" height="520" rx="18" fill="#f7efdc"/>
+  <text x="600" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#3b2a14">One map, four grids · 一张图，四套坐标</text>
+  <text x="600" y="66" text-anchor="middle" font-size="14" fill="#6b4f2a">hex rows count from the south, tiles and pixels from the north — tools/mapcheck/mc_common.py converts between all four</text>
+
+  <!-- map strip with west/east split -->
+  <rect x="60" y="96" width="1080" height="150" rx="10" fill="#e9dcc0" stroke="#6b4f2a" stroke-width="2"/>
+  <rect x="60" y="96" width="498" height="150" rx="10" fill="#dcd3bd"/>
+  <line x1="558" y1="90" x2="558" y2="252" stroke="#8a2b1d" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="309" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#3b2a14">West: vanilla, byte-identical</text>
+  <text x="309" y="186" text-anchor="middle" font-size="14" fill="#3b2a14">the calibration ruler for every gate</text>
+  <text x="849" y="160" text-anchor="middle" font-size="18" font-weight="700" fill="#2a3b14">East: generated (hex col ≥ 940)</text>
+  <text x="849" y="186" text-anchor="middle" font-size="14" fill="#2a3b14">must score like the west, or the step fails</text>
+  <text x="558" y="272" text-anchor="middle" font-size="13" fill="#8a2b1d">col 940</text>
+  <!-- hex pattern hint -->
+  <g fill="none" stroke="#a88a55" stroke-width="1" opacity="0.6">
+    <path d="M980,210 l10,-6 l10,6 l0,12 l-10,6 l-10,-6 z"/>
+    <path d="M1000,210 l10,-6 l10,6 l0,12 l-10,6 l-10,-6 z"/>
+    <path d="M990,228 l10,-6 l10,6 l0,12 l-10,6 l-10,-6 z"/>
+  </g>
+
+  <!-- four cards -->
+  <g font-size="14" fill="#3b2a14">
+    <rect x="60" y="300" width="255" height="190" rx="12" fill="#fffaf0" stroke="#a88a55" stroke-width="2"/>
+    <text x="187" y="330" text-anchor="middle" font-size="17" font-weight="700">Hex (col, row)</text>
+    <text x="187" y="358" text-anchor="middle">2040 × 880</text>
+    <text x="187" y="382" text-anchor="middle">row counted from the SOUTH</text>
+    <text x="187" y="406" text-anchor="middle">map.hex · ppd · map_data</text>
+    <text x="187" y="440" text-anchor="middle" fill="#6b4f2a">logic: who owns, who can pass</text>
+
+    <rect x="335" y="300" width="255" height="190" rx="12" fill="#fffaf0" stroke="#a88a55" stroke-width="2"/>
+    <text x="462" y="330" text-anchor="middle" font-size="17" font-weight="700">Tile (ty, tx)</text>
+    <text x="462" y="358" text-anchor="middle">4080 × 1761 · 1 tile = ½ hex</text>
+    <text x="462" y="382" text-anchor="middle">NORTH up</text>
+    <text x="462" y="406" text-anchor="middle">tile_list · snow masks</text>
+    <text x="462" y="440" text-anchor="middle" fill="#6b4f2a">art: ground, decals, rivers</text>
+
+    <rect x="610" y="300" width="255" height="190" rx="12" fill="#fffaf0" stroke="#a88a55" stroke-width="2"/>
+    <text x="737" y="330" text-anchor="middle" font-size="17" font-weight="700">Height px (py, px)</text>
+    <text x="737" y="358" text-anchor="middle">16320 × 7044</text>
+    <text x="737" y="382" text-anchor="middle">8 px per hex, 4 per tile</text>
+    <text x="737" y="406" text-anchor="middle">lf_height_map.dds</text>
+    <text x="737" y="440" text-anchor="middle" fill="#6b4f2a">relief, slopes, cliffs</text>
+
+    <rect x="885" y="300" width="255" height="190" rx="12" fill="#fffaf0" stroke="#a88a55" stroke-width="2"/>
+    <text x="1012" y="330" text-anchor="middle" font-size="17" font-weight="700">Sea height</text>
+    <text x="1012" y="358" text-anchor="middle">8160 × 3522 (half res)</text>
+    <text x="1012" y="382" text-anchor="middle">× 4 = height scale</text>
+    <text x="1012" y="406" text-anchor="middle">lf_sea_height_map</text>
+    <text x="1012" y="440" text-anchor="middle" fill="#6b4f2a">what is drawn as water</text>
+  </g>
+</svg>

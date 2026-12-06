@@ -1,0 +1,21 @@
+name: Bug report
+description: A tool crashes, gives a wrong result, or a gate is wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "Command you ran, what you expected, what you got." }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: Output / traceback, render: text }
+  - type: input
+    id: env
+    attributes: { label: Environment, placeholder: "macOS 15 / Windows 11, Python 3.12, game version" }
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data
+      options:
+        - label: I did not attach game files, packs or extracted assets (they cannot be shared here)
+          required: true

@@ -1,0 +1,86 @@
+{
+ "note": "mt2c edits heights, layer-7 rock records (add/remove/family swap) and re-grounds trees/markers ONLY inside these boxes. Tile-cell boxes are half-open [r0,r1) x [c0,c1), tile = 4 hi-res px, tile row 0 = north. Hi-res pixel boxes and hex boxes (rows counted from the south, inclusive) given too. Boxes may be shrunk later, never grown without telling control and mt4a.",
+ "base": "8f51d215f7131cf552e66a500561bfdc28db12cbeba9362d701a50a8186012ad",
+ "belts": {
+  "qinling": {
+   "hex_box_c0_c1_r0_r1": [
+    1496,
+    1580,
+    384,
+    428
+   ],
+   "pixel_box_y0_y1_x0_x1": [
+    3516,
+    4068,
+    11872,
+    12744
+   ],
+   "tile_box_r0_r1_c0_c1": [
+    876,
+    1020,
+    2965,
+    3189
+   ]
+  },
+  "sichuan_rim": {
+   "hex_box_c0_c1_r0_r1": [
+    1430,
+    1492,
+    362,
+    410
+   ],
+   "pixel_box_y0_y1_x0_x1": [
+    3660,
+    4244,
+    11344,
+    12040
+   ],
+   "tile_box_r0_r1_c0_c1": [
+    912,
+    1064,
+    2833,
+    3013
+   ]
+  },
+  "juyong": {
+   "hex_box_c0_c1_r0_r1": [
+    1622,
+    1676,
+    498,
+    537
+   ],
+   "pixel_box_y0_y1_x0_x1": [
+    2644,
+    3156,
+    12880,
+    13512
+   ],
+   "tile_box_r0_r1_c0_c1": [
+    658,
+    792,
+    3217,
+    3381
+   ]
+  },
+  "taihang": {
+   "hex_box_c0_c1_r0_r1": [
+    1588,
+    1634,
+    436,
+    500
+   ],
+   "pixel_box_y0_y1_x0_x1": [
+    2940,
+    3652,
+    12608,
+    13176
+   ],
+   "tile_box_r0_r1_c0_c1": [
+    732,
+    916,
+    3149,
+    3297
+   ]
+  }
+ }
+}
