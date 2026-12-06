@@ -1,5 +1,5 @@
 {
- "source": "../canming/build/step2_map/wm_map.pack",
+ "source": "map pack of an earlier project by the same author (not included)",
  "sha256": "e87230c52720f9a19dd3fee70f61b04d5dee01a896065c64ebd56a6f44063d72",
  "what": "101 percentiles of WM cell-mean land heights (>=3522), 8x8 px cells",
  "q": [

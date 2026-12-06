@@ -42,7 +42,7 @@ from surf_common import encode_tiles, record_heights, coverage  # noqa: E402
 PAL = {
     "gaul": {"grass_05": 34, "grass_06": 33, "grass_07": 17, "grass_04": 11, "grass_03": 2},
     "balkans": {"grass_04": 30, "grass_03": 26, "mud_03": 11, "mud_04": 9, "grass_05": 9, "grass_06": 5, "grass_07": 3},
-    "wanming": {"grass_08": 37, "grass_06": 18, "grass_05": 12, "grass_02": 8, "grass_03": 8, "grass_01": 6, "grass_07": 5,
+    "wm": {"grass_08": 37, "grass_06": 18, "grass_05": 12, "grass_02": 8, "grass_03": 8, "grass_01": 6, "grass_07": 5,
                 "grass_04": 4},
     "caucasus": {"grass_03": 32, "grass_04": 23, "grass_07": 11, "grass_06": 11, "grass_02": 8, "grass_05": 2},
     "iran_plateau": {"mud_03": 28, "sand_08": 21, "sand_07": 21, "mud_04": 14, "grass_03": 5, "grass_04": 5, "grass_02": 3,
@@ -110,7 +110,7 @@ def zones(lon, lat, wet, h, greens):
         ncp = lowland & (lo > 113) & (lo < 119.8) & (la > 33.3) & (la < 39.8)
         jn = lowland & (lo > 116.3) & (lo < 122.3) & (la > 27.3) & (la < 32.8)
         sc = land & (lo > 103.4) & (lo < 107.6) & (la > 28.4) & (la < 32.2) & (h < np.percentile(h[land & (lon > 103) & (lon < 108) & (lat > 28) & (lat < 32.5)], 55))
-        pn, ps = (PAL["balkans"], PAL["gaul"]) if greens == "A" else (PAL["wanming"], PAL["wanming"])
+        pn, ps = (PAL["balkans"], PAL["gaul"]) if greens == "A" else (PAL["wm"], PAL["wm"])
         out += [("ncp", soft(ncp), [(pn, 1.0)]), ("jiangnan", soft(jn), [(ps, 1.0)]), ("sichuan", soft(sc), [(ps, 1.0)])]
     return out, dict(low_line=low_line, hi_line=hi_line)
 
