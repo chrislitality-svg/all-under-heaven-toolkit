@@ -1,12 +1,12 @@
 [project]
 name = "all-under-heaven-toolkit"
 version = "0.1.0"
-description = "AI-assisted campaign-map pipeline and mod tooling for Total War: ATTILA (天下大同 / All Under Heaven)"
+description = "Total War mod engineering kit: handbook, Lua save-state, bundler and linter, build-step gates, and the All Under Heaven (天下大同) campaign-map pipeline for ATTILA"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }
 authors = [{ name = "All Under Heaven contributors", email = "harrypotermac@gmail.com" }]
-keywords = ["total-war", "attila", "modding", "campaign-map", "procedural-terrain"]
+keywords = ["total-war", "attila", "modding", "lua", "campaign-map", "build-pipeline", "procedural-terrain"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Games/Entertainment :: Real Time Strategy",

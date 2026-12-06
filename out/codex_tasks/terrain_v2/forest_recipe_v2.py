@@ -1,5 +1,5 @@
-"""Forest placement for the 天下大同 east, ported from WM Round 8
-(../canming/codex_tasks/cx_map_forest_mosaic/forest_recipe.py, called from tools/step1_map/full_dryrun_p3_art.py build_trees).
+"""Forest placement for the 天下大同 east, ported from the forest recipe of an earlier
+map project by the same author (called WM below; that project is not part of this repository).
 
 What is the same as WM: the preference field (hills, rain hills, north woodland, river banks, meadows, crags, tree line,
 aridity), the patch pattern from three noise scales, the cuts of oversized patches with wavy openings, the glades inside big
