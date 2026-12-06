@@ -1,5 +1,24 @@
 # Architecture
 
+The repository has three layers. The [handbook](handbook/README.md) explains the method. [`twkit/`](../twkit)
+holds the reusable code for any Total War mod: Lua save-state, the bundler and linter, and the build-step gate.
+The rest of this page describes the third layer, the All Under Heaven campaign-map pipeline, which is the
+largest worked example of the method.
+
+```mermaid
+flowchart LR
+    subgraph K[twkit: any mod]
+        L1[lua.lint<br/>static checks] --> L2[lua.bundle<br/>isolated modules]
+        L2 --> L3[lua/savestate<br/>svchunk, svprune]
+        DB[db.step_gate<br/>pack in, pack out]
+    end
+    subgraph P[Map pipeline: ATTILA]
+        F[Format compilers] --> TV[Terrain v2 steps] --> MC[mapcheck D1–D9]
+    end
+    K --> PK[Your mod packs]
+    P --> PK
+```
+
 ## Layers
 
 ```mermaid

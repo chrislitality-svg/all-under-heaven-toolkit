@@ -20,10 +20,10 @@ jobs:
         run: pip install "$(grep -E '^ruff==' requirements-dev.txt)"
       - name: Bug-class lint on the whole tree
         run: ruff check .
-      - name: Strict lint on tests
+      - name: Strict lint on tests and twkit
         run: |
-          ruff check --select E,F,W,I,B,UP tests
-          ruff format --check tests
+          ruff check --select E,F,W,I,B,UP tests twkit
+          ruff format --check tests twkit
 
   test:
     runs-on: ${{ matrix.os }}
@@ -42,6 +42,21 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -r requirements-dev.txt
       - run: pytest
+
+  lua:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install LuaJIT (the game's Lua 5.1 dialect)
+        run: sudo apt-get update && sudo apt-get install -y luajit
+      - name: Lua unit tests (savestate under a mock campaign manager)
+        run: luajit tests/lua/test_savestate.lua
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - name: Bundler isolation tests against a real Lua VM
+        run: pytest tests/test_twkit_bundle.py -v
 
   secrets:
     runs-on: ubuntu-24.04
