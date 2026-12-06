@@ -15,7 +15,7 @@ classifiers = [
 dependencies = ["numpy>=2.0,<3", "scipy>=1.13,<2", "pillow>=10.3,<13"]
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0", "ruff==0.8.6"]
+dev = ["pytest==9.2.0", "ruff==0.17.6"]
 zh = ["opencc-python-reimplemented==0.1.7"]
 
 [project.urls]
