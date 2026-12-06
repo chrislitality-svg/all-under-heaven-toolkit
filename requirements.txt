@@ -1,4 +1,4 @@
 # Runtime (tested versions; CI installs exactly these)
 numpy==2.2.6
-scipy==1.15.1
+scipy==1.15.3
 pillow==11.1.0
