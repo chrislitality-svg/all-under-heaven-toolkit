@@ -40,36 +40,36 @@
 
 | 層 | 內容 | 適合誰 |
 |---|---|---|
-| **[手冊](../handbook/README.md)** | 十章，約 200 個坑。每個坑都寫明症狀、根因、修正、驗證方法和適用範圍：只對阿提拉，還是對整個系列。 | 所有做全面戰爭 mod 的人 |
-| **[`twkit/`](../../twkit)** | 可重複使用的程式碼：突破 64 KB 上限的 Lua 存檔狀態、讓故障彼此隔離的 Lua 打包器、檢查引擎陷阱的 Lua 靜態檢查器、資料庫建置步驟的閘門。CI 中以 Python 和 LuaJIT 測試。 | 有腳本和資料的 mod 作者 |
+| **[手冊](../handbook/README.md)** | 十一章，約 200 個坑，覆蓋完整六階段生命週期。每個條目都寫明症狀、根因、修復、驗證和適用範圍。 | 所有做全面戰爭 mod 的人 |
+| **[`twkit/`](../../twkit/README.md)** | 可安裝 CLI 與重複使用庫：PFH4/PFH5 包讀寫、史料溯源/禁詞審查、突破 64 KB 的 Lua 存檔、隔離打包與靜態檢查、DB 增量閘門、多包衝突檢測、`SHA256SUMS` 校驗與 PS 5.1 發布閘門。 | 有腳本、資料與發布需求的作者 |
+| **[模板](../../templates/README.md) 與 [Skill](../../skills/total-war-mod-engineering/SKILL.md)** | 覆蓋可行性調研、史料稽核、藍圖、派工單、交付報告、發布檢查表的即用模板與 AI 代理技能。 | 團隊與 AI 協同流水線 |
 | **戰役地圖流水線** | 每種戰役地圖二進位檔的編譯器、確定性的地形流水線，以及九個以原版校準的地圖偵測器。 | 製作地圖的人 |
 
 > **不含任何遊戲檔案，以後也不會包含。** 所有工具都讀取*你自己的*安裝目錄。pack、解出的素材和建置產物由 `.gitignore`、一個 CI 測試和一次金鑰掃描擋住。
 
 ## 生命週期
 
-mod 是一條流水線。每個階段都產出可檢查的東西，並有一道閘門，通過之後才能進入下一階段。遊戲放在最後，而不是最前。
+大型 mod 是一條完整的六階段工程流水線：先調研可行性與稽核史料，再切分四條並行生產管線，最後由單一整合者合包，再分層測試。
 
 ```mermaid
 flowchart LR
-    D[設計<br/><i>ch.05</i>] --> DA[資料與文字<br/><i>ch.04</i>]
-    DA --> S[腳本<br/><i>ch.03</i>]
-    S --> M[戰役地圖<br/><i>ch.02</i>]
-    M --> A[單位、介面、美術<br/><i>ch.09</i>]
-    A --> B[建置<br/><i>ch.06</i>]
-    B --> T[測試<br/><i>ch.07</i>]
-    T --> R[發布<br/><i>ch.08</i>]
-    T -. 每次只改一處 .-> B
-    G{{離線閘門:<br/>step_gate · lua.lint · mapcheck · pytest}} -.-> B
+    P1[1. 可行性調研<br/><i>ch.00 · pack</i>] --> P2[2. 史料收集與稽核<br/><i>ch.05 · source-gate</i>]
+    P2 --> P3[3. 藍圖與數值設計<br/><i>勢力 · 數值 · 地圖規劃</i>]
+    P3 --> P4[4. 四條並行管線<br/><i>地圖 · 2D/UI · 3D · 資料/Lua</i>]
+    P4 --> P5[5. 稽核、合包與打包<br/><i>step/pack/pins/ps-gate</i>]
+    P5 --> P6[6. L0–L6 測試與發布<br/><i>ch.07 · ch.08</i>]
+    P6 -. 經驗固化為離線閘門 .-> P1
 ```
 
-| 階段 | 進入下一階段前的閘門 | 本儲存庫工具 |
+| 階段 | 進入下一階段前的閘門 | 本倉庫工具與模板 |
 |---|---|---|
-| 資料 | 外鍵能解析、每個 key 都有文字、字形存在、每一步只動自己的檔案 | [`twkit.db.step_gate`](../../twkit/db/step_gate.py), [`tools/pack.py`](../../tools/pack.py) |
-| 腳本 | Lint 通過、模擬執行通過、每個模組能單獨載入 | [`twkit.lua.lint`](../../twkit/lua/lint.py), [`twkit.lua.bundle`](../../twkit/lua/bundle.py), [`twkit/lua/savestate`](../../twkit/lua/savestate) |
-| 地圖 | 邏輯檔彼此一致；新增部分的分數與未改動的原版部分一致 | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
-| 建置 | 輸入已固定、重複執行位元組一致、所有開關關閉時位元組一致 | [`SHA256SUMS_*`](../../out/codex_tasks/terrain_v2), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
-| 測試 | 證據屬於本次執行；間歇性故障要計數 | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog) |
+| 1. 可行性調研 | 探明引擎硬限、完成格式位元組級往返、實測原版基線資料 | [`twkit.pack`](../../twkit/pack.py), [`01-feasibility-study.md`](../../templates/01-feasibility-study.md) |
+| 2. 史料收集與稽核 | 有效行逐行帶出處、零諡號/年代錯亂詞、存疑條目顯式標 `to_verify` | [`twkit.design.source_gate`](../../twkit/design/source_gate.py), [`02-historical-audit.md`](../../templates/02-historical-audit.md) |
+| 3. 藍圖與數值設計 | 勢力、兵種數值、機制規格、美術清單、路網與水系圖全部帶原版對標基準 | [`03-design-spec.md`](../../templates/03-design-spec.md), [`04-work-order-brief.md`](../../templates/04-work-order-brief.md) |
+| 4A–C. 地圖、2D 與 3D | 邏輯與原版對照區零偏差（`mapcheck`）；1× 圖示與 3D 兵模在同機位與原版並排對照 | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
+| 4D. 資料、Lua 與文字 | 帶 tag 增量表、Lua 靜態檢查零報錯、`loadstring+pcall` 隔離、`svchunk`、`.cuf` 字形齊備 | [`twkit.lua`](../../twkit/lua/README.md), [`twkit.db.step_gate`](../../twkit/db/step_gate.py) |
+| 5. 稽核、合包與打包 | 由單一整合者依序合包、`SHA256SUMS` 鎖定、零同路徑覆蓋衝突、PS 5.1/Batch 安裝腳本過檢 | [`twkit.release`](../../twkit/release/README.md), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
+| 6. L0–L6 測試與發布 | L0–L3 離線全綠、L4–L5 安靜環境下游戲實測對比原版、L6 人工審美觀片、乾淨機裝卸驗證 | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog), [`07-release-checklist.md`](../../templates/07-release-checklist.md) |
 
 這一切背後的七條原則見[第 01 章](../handbook/01-lifecycle.md)。
 
@@ -217,21 +217,22 @@ git clone https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit.
 cd total-war-attila-map-mod-toolkit
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest                                   # synthetic fixtures only, no game needed
-luajit tests/lua/test_savestate.lua      # the Lua save-state suite (any Lua 5.1 works)
+pip install --no-deps -e .               # 安裝 `twkit` 命令列
+pytest                                   # 僅使用合成資料，無需遊戲本體
+luajit tests/lua/test_savestate.lua      # Lua 存檔狀態測試（任意 Lua 5.1 均可）
 ```
 
-對你自己的戰役腳本做 lint，並替一個建置步驟加上閘門：
+用 `twkit` 執行全流程各階段閘門：
 
 ```bash
-python -m twkit.lua.lint path/to/campaign/scripts
-python -m twkit.db.step_gate before.pack after.pack --tag zz_mymod_int_units
-```
-
-檢查你自己安裝目錄裡的任意 pack：
-
-```bash
-PYTHONPATH=tools python3 tools/pack.py "<path to>/data.pack" campaign_maps
+twkit pack info "<path to>/data.pack"
+twkit source-gate design/ --required-cols id,name,source --id-col id --ban-list design/ban.txt
+twkit lua-lint path/to/campaign/scripts
+twkit lua-bundle mechanics.json -o campaign/mymod_mechanics.lua
+twkit step-gate before.pack after.pack --tag zz_mymod_int_units
+twkit pack-check dist/ --require-type movie
+twkit pins create dist/ -o dist/SHA256SUMS --base-dir dist && twkit pins verify dist/SHA256SUMS --strict-extra dist
+twkit ps-gate dist/installers/
 ```
 
 對你建置的戰役地圖 pack 執行地圖閘門：
@@ -247,26 +248,30 @@ python3 tools/mapcheck/compare.py runs/mine/mapcheck.json runs/base/mapcheck.jso
 
 | 部分 | 可移植性 |
 |---|---|
-| 手冊原則（第 01、06、07、10 章） | 任何遊戲 mod |
-| `twkit.lua.bundle` | 任何有戰役 Lua 的作品（`loadstring` + `pcall` 是標準 Lua 5.1） |
-| `twkit.lua.lint` | 任何作品。`missing_api` 清單針對阿提拉，請依作品設定你自己的 |
+| 手冊原則（第 00、01、05–10 章）與 `templates/` | 任何遊戲 mod |
+| `twkit pack`、`twkit pack-check`、`twkit step-gate` | 任意未加密 PFH4/PFH5 pack（`--font` 使用阿提拉 `.cuf` 佈局） |
+| `twkit source-gate`、`twkit pins`、`twkit ps-gate` | 任意 mod（CSV/TSV/`.loc`/文字審查、`SHA256SUMS`、Windows PS 5.1/批處理） |
+| `twkit lua-bundle` | 任何有戰役 Lua 的作品（`loadstring` + `pcall` 是標準 Lua 5.1） |
+| `twkit lua-lint` | 任何作品。`missing_api` 列表針對阿提拉，請按作品設定你自己的 |
 | `twkit/lua/savestate` | campaign manager 把 `cm.saved_values` 存在一個字串裡的作品。請先在你的作品上執行測試 |
-| `twkit.db.step_gate` | 任何 PFH4/PFH5 pack。字型檢查使用阿提拉的 `.cuf` 版面 |
 | 戰役地圖編譯器與地形流水線 | 阿提拉。其他作品的地圖格式相近但不同 |
 
 ## 儲存庫結構
 
 ```text
-docs/handbook/    the Total War mod engineering handbook (10 chapters)
-twkit/            reusable modding library: lua/ (savestate, bundle, lint), db/ (step_gate)
-tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge
-pytools/          T1–T4 format compilers, hexbuild, HLP, dynamic resources, build_mod orchestrator
-s0/tools/         map.hex reader/writer
-ref/              ESF reader (CA's LEB128 variant and node tree)
-out/codex_tasks/  terrain v2 steps and their libraries (one folder per work order; names are load-bearing)
-out/build/        shared libraries the steps import (tiles, normals, trees, markers, geo)
-tests/            pytest suites on synthetic fixtures, and tests/lua/ for LuaJIT
-docs/             architecture, design principles, diagrams, translations
+docs/handbook/    全面戰爭 Mod 工程手冊（11 章，ch.00–10）
+twkit/            可安裝 CLI 與複用庫：pack、design/source_gate、lua/、db/step_gate、release/
+templates/        第 1–6 階段即用模板（可行性、史料、藍圖、派工單、報告、發布檢查表）
+skills/           可移植 Agent Skill（total-war-mod-engineering）
+AGENTS.md         AI 程式設計助手協作守則與本地驗證命令
+tools/            pack I/O、mapcheck 閘門、map11lib 海岸工具、RPFM 橋接、watchdog/
+pytools/          T1–T4 格式編譯器、hexbuild、HLP、動態資源、build_mod 編排
+s0/tools/         map.hex 讀寫器
+ref/              ESF 解析器（CA 的 LEB128 變體與節點樹）
+out/codex_tasks/  terrain v2 步驟與庫（每個工作單一個目錄，名稱被清單引用）
+out/build/        步驟引用的共享庫（瓦片、法線、樹木、地標、幾何）
+tests/            合成資料的 pytest 測試套件與 tests/lua/ LuaJIT 測試
+docs/             架構、設計原則、示意圖與多語言譯本
 ```
 
 <p align="center"><img src="../diagrams/grids.svg" alt="同一張戰役地圖的四套座標網格" width="100%"></p>

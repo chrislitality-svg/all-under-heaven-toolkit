@@ -40,36 +40,36 @@
 
 | Слой | Что вы получите | Для кого |
 |---|---|---|
-| **[Руководство](../handbook/README.md)** | Десять глав, около 200 ловушек. Для каждой указаны симптом, первопричина, исправление, способ проверки и область применения: только ATTILA или вся серия. | Все, кто делает моды для Total War |
-| **[`twkit/`](../../twkit)** | Повторно используемый код: сохранение состояния Lua, которое переживает лимит в 64 КБ, упаковщик Lua, изолирующий сбои, линтер Lua для ловушек движка, проверка шагов сборки базы данных. Тестируется в CI под Python и LuaJIT. | Авторы модов со скриптами и данными |
+| **[Руководство](../handbook/README.md)** | Одиннадцать глав, около 200 ловушек по шести фазам жизненного цикла мода. Для каждой записи указаны симптом, причина, исправление, проверка и область применения. | Все, кто делает моды для Total War |
+| **[`twkit/`](../../twkit/README.md)** | Повторно используемые CLI и библиотека Python/Lua: паки PFH4/PFH5, аудит источников и анахронизмов, сохранение состояния Lua (свыше 64 КБ), изолирующие упаковщик и линтер Lua, проверка шагов сборки БД, проверка коллизий в наборе поставки, фиксация через `SHA256SUMS` и проверка релиза под PowerShell 5.1. | Авторы модов со скриптами, данными и установщиками |
+| **[Шаблоны](../../templates/README.md) и [навык](../../skills/total-war-mod-engineering/SKILL.md)** | Готовые спецификации, технические задания, отчёты о сдаче, чек-листы релиза и навык с рабочим процессом для ИИ-агентов. | Команды и процессы с участием ИИ |
 | **Конвейер кампанийной карты** | Компиляторы для всех двоичных файлов кампанийной карты, детерминированный конвейер рельефа и девять детекторов карты, откалиброванных по оригинальной игре. | Создатели карт |
 
 > **Файлов игры здесь нет и никогда не будет.** Все инструменты читают *вашу собственную* установку. Паки, извлечённые ресурсы и результаты сборки блокируются через `.gitignore`, тест в CI и сканер секретов.
 
 ## Жизненный цикл
 
-Мод — это конвейер. Каждая стадия выдаёт то, что можно проверить, и имеет проверку, которую нужно пройти до следующей стадии. Игра идёт последней, а не первой.
+Большой мод строится как инженерный конвейер из шести фаз: сначала проверка осуществимости и исторических данных, затем четыре независимые линии производства, потом упаковка одним ответственным и, наконец, многоуровневое тестирование с быстрым отказом.
 
 ```mermaid
 flowchart LR
-    D[Дизайн<br/><i>гл.05</i>] --> DA[Данные и текст<br/><i>гл.04</i>]
-    DA --> S[Скрипты<br/><i>гл.03</i>]
-    S --> M[Кампанийная карта<br/><i>гл.02</i>]
-    M --> A[Юниты, интерфейс, графика<br/><i>гл.09</i>]
-    A --> B[Сборка<br/><i>гл.06</i>]
-    B --> T[Тест<br/><i>гл.07</i>]
-    T --> R[Релиз<br/><i>гл.08</i>]
-    T -. одно изменение за запуск .-> B
-    G{{Офлайн-проверки:<br/>step_gate · lua.lint · mapcheck · pytest}} -.-> B
+    P1[1. Осуществимость<br/><i>ch.00 · pack</i>] --> P2[2. Источники и аудит<br/><i>ch.05 · source-gate</i>]
+    P2 --> P3[3. Проект<br/><i>фракции · баланс · карта</i>]
+    P3 --> P4[4. Параллельные линии<br/><i>карта · 2D/UI · 3D · данные/Lua</i>]
+    P4 --> P5[5. Аудит и упаковка<br/><i>step/pack/pins/ps-gate</i>]
+    P5 --> P6[6. Тесты L0–L6 и релиз<br/><i>ch.07 · ch.08</i>]
+    P6 -. уроки становятся проверками .-> P1
 ```
 
-| Стадия | Проверка перед следующей стадией | Инструмент здесь |
+| Фаза | Проверка перед следующей фазой | Инструмент и шаблон здесь |
 |---|---|---|
-| Данные | Внешние ключи разрешаются, у каждого ключа есть текст, глифы существуют, шаг тронул только свои файлы | [`twkit.db.step_gate`](../../twkit/db/step_gate.py), [`tools/pack.py`](../../tools/pack.py) |
-| Скрипты | Линтер чист, пробный запуск проходит, каждый модуль загружается отдельно | [`twkit.lua.lint`](../../twkit/lua/lint.py), [`twkit.lua.bundle`](../../twkit/lua/bundle.py), [`twkit/lua/savestate`](../../twkit/lua/savestate) |
-| Карта | Файлы логики согласованы; новая часть получает такую же оценку, как нетронутая оригинальная | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
-| Сборка | Входы зафиксированы, повторные запуски дают побайтово одинаковый результат, при выключенных переключателях результат побайтово тот же | [`SHA256SUMS_*`](../../out/codex_tasks/terrain_v2), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
-| Тест | Свидетельства относятся к этому запуску; редкие сбои учитываются | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog) |
+| 1. Осуществимость | Жёсткие лимиты проверены; розничные форматы побайтово совпадают после обратной записи; оригинальные эталоны измерены | [`twkit.pack`](../../twkit/pack.py), [`01-feasibility-study.md`](../../templates/01-feasibility-study.md) |
+| 2. Источники и аудит | У каждой строки есть источник; нет анахронизмов и посмертных имён; сомнительные пункты помечены `to_verify` | [`twkit.design.source_gate`](../../twkit/design/source_gate.py), [`02-historical-audit.md`](../../templates/02-historical-audit.md) |
+| 3. Проект | У фракций, характеристик юнитов, механик, чек-листов графики и графов карты есть оригинальные эталоны для сравнения | [`03-design-spec.md`](../../templates/03-design-spec.md), [`04-work-order-brief.md`](../../templates/04-work-order-brief.md) |
+| 4A–C. Карта, 2D и 3D | Логика согласована между файлами (`mapcheck` против оригинального запада); значки в масштабе 1× и наборы 3D проверены рядом с оригиналом | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
+| 4D. Данные, Lua и локализация | Размеченные фрагменты БД, линтер чист, изолированные модули `loadstring+pcall`, `svchunk`, глифы `.cuf` | [`twkit.lua`](../../twkit/lua/README.md), [`twkit.db.step_gate`](../../twkit/db/step_gate.py) |
+| 5. Интеграция и упаковка | Один интегратор; зафиксированные `SHA256SUMS`; нет дублирующихся путей; установщики PowerShell 5.1/Batch без замечаний | [`twkit.release`](../../twkit/release/README.md), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
+| 6. Тесты L0–L6 и релиз | L0–L3 проходят офлайн, L4–L5 — спокойные снимки игры рядом с оригиналом, L6 — ревью, установка на чистой машине | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog), [`07-release-checklist.md`](../../templates/07-release-checklist.md) |
 
 Семь принципов, на которых всё это держится, изложены в [главе 01](../handbook/01-lifecycle.md).
 
@@ -217,21 +217,22 @@ git clone https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit.
 cd total-war-attila-map-mod-toolkit
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
+pip install --no-deps -e .               # installs the `twkit` CLI
 pytest                                   # synthetic fixtures only, no game needed
 luajit tests/lua/test_savestate.lua      # the Lua save-state suite (any Lua 5.1 works)
 ```
 
-Проверьте линтером свои кампанийные скрипты и пропустите шаг сборки через проверку:
+Запустите инженерные проверки `twkit` на протяжении всего жизненного цикла вашего мода:
 
 ```bash
-python -m twkit.lua.lint path/to/campaign/scripts
-python -m twkit.db.step_gate before.pack after.pack --tag zz_mymod_int_units
-```
-
-Посмотрите любой пак из вашей установки:
-
-```bash
-PYTHONPATH=tools python3 tools/pack.py "<path to>/data.pack" campaign_maps
+twkit pack info "<path to>/data.pack"
+twkit source-gate design/ --required-cols id,name,source --id-col id --ban-list design/ban.txt
+twkit lua-lint path/to/campaign/scripts
+twkit lua-bundle mechanics.json -o campaign/mymod_mechanics.lua
+twkit step-gate before.pack after.pack --tag zz_mymod_int_units
+twkit pack-check dist/ --require-type movie
+twkit pins create dist/ -o dist/SHA256SUMS --base-dir dist && twkit pins verify dist/SHA256SUMS --strict-extra dist
+twkit ps-gate dist/installers/
 ```
 
 Запустите проверку карты на собранном вами паке кампанийной карты:
@@ -247,19 +248,23 @@ python3 tools/mapcheck/compare.py runs/mine/mapcheck.json runs/base/mapcheck.jso
 
 | Часть | Переносимость |
 |---|---|
-| Принципы руководства (главы 01, 06, 07, 10) | Любой мод для любой игры |
-| `twkit.lua.bundle` | Любая игра с кампанийным Lua (`loadstring` + `pcall` — обычный Lua 5.1) |
-| `twkit.lua.lint` | Любая игра. Список `missing_api` составлен для ATTILA, поэтому для своей игры задайте собственный |
+| Принципы руководства (главы 00, 01, 05–10) и `templates/` | Любой мод для любой игры |
+| `twkit pack`, `twkit pack-check`, `twkit step-gate` | Любой незашифрованный пак PFH4/PFH5 (раскладка `.cuf` из ATTILA для `--font`) |
+| `twkit source-gate`, `twkit pins`, `twkit ps-gate` | Любой мод (аудит CSV/TSV/`.loc`/текста, `SHA256SUMS`, установщики PS 5.1/Batch для Windows) |
+| `twkit lua-bundle` | Любая игра с кампанийным Lua (`loadstring` + `pcall` — обычный Lua 5.1) |
+| `twkit lua-lint` | Любая игра. Список `missing_api` составлен для ATTILA, поэтому для своей игры задайте собственный |
 | `twkit/lua/savestate` | Игры, у которых campaign manager хранит `cm.saved_values` в одной строке. Сначала запустите тест на своей игре |
-| `twkit.db.step_gate` | Любой пак PFH4/PFH5. Проверка шрифта использует раскладку `.cuf` из ATTILA |
 | Компиляторы кампанийной карты и конвейер рельефа | ATTILA. В других играх форматы карты похожи, но отличаются |
 
 ## Структура репозитория
 
 ```text
-docs/handbook/    the Total War mod engineering handbook (10 chapters)
-twkit/            reusable modding library: lua/ (savestate, bundle, lint), db/ (step_gate)
-tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge
+docs/handbook/    the Total War mod engineering handbook (11 chapters, ch.00–10)
+twkit/            installable CLI & library: pack, design/source_gate, lua/, db/step_gate, release/
+templates/        drop-in specs, briefs, delivery reports & release checklists for Phases 1–6
+skills/           portable Agent Skill (total-war-mod-engineering)
+AGENTS.md         guardrails & verification commands for AI coding assistants
+tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge, watchdog/
 pytools/          T1–T4 format compilers, hexbuild, HLP, dynamic resources, build_mod orchestrator
 s0/tools/         map.hex reader/writer
 ref/              ESF reader (CA's LEB128 variant and node tree)
