@@ -228,3 +228,21 @@ def test_cli(tmp_path, capsys):
     junk = tmp_path / "junk.pack"
     junk.write_bytes(b"nope")
     assert step_gate.main([base, str(junk), "--tag", TAG]) == 2
+
+
+def test_pfh5_and_case_slash_normalized_change(tmp_path):
+    from twkit.pack import build_pack as build_twkit_pack
+
+    base = tmp_path / "base_pfh5.pack"
+    out = tmp_path / "out_pfh5.pack"
+    build_twkit_pack(base, [("db/units_tables/data__", b"v1")], version="PFH5")
+    build_twkit_pack(
+        out,
+        [("DB\\units_tables\\data__", b"v2"), (f"db/units_tables/{TAG}_new", b"ok")],
+        version="PFH5",
+    )
+    res = check_step(base, out, GateOptions(tag=TAG))
+    assert not res.passed
+    assert res.removed == []
+    assert [n for n, _ in res.new] == [f"db\\units_tables\\{TAG}_new"]
+    assert res.changed == ["DB\\units_tables\\data__"]

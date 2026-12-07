@@ -38,6 +38,7 @@ Exit status: 0 PASS, 1 FAIL, 2 bad arguments or unreadable input.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import fnmatch
 import re
 import struct
@@ -45,7 +46,8 @@ import sys
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+
+from twkit.pack import Pack, PackEntry, norm_path
 
 KEY_BODY = "[a-z0-9_]+"
 CUF_TABLE_OFFSET = 32
@@ -54,22 +56,7 @@ LOC_MAGIC = b"\xff\xfeLOC\x00"
 SHOW = 10
 
 
-def _pack_module() -> Any:
-    """The repository's PFH4 reader (tools/pack.py), importable whether or not tools/ is on sys.path."""
-    try:
-        import pack
-    except ModuleNotFoundError:
-        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-        import pack
-    return pack
-
-
 # --------------------------------------------------------------------------- pure helpers
-
-
-def norm_path(name: str) -> str:
-    """Pack entry name with forward slashes, lower case (packs store backslashes; the game ignores case)."""
-    return name.replace("\\", "/").lower()
 
 
 def base_name(name: str) -> str:
@@ -186,57 +173,60 @@ class GateResult:
         return not self.failures
 
 
-def _entries(pk: Any) -> dict[str, dict[str, Any]]:
-    return {e["name"]: e for e in pk.entries}
+def _entries(pk: Pack) -> dict[str, PackEntry]:
+    return {norm_path(e.name): e for e in pk.entries}
 
 
-def _matching(pk: Any, glob: str) -> Iterable[dict[str, Any]]:
+def _matching(pk: Pack, glob: str) -> Iterable[PackEntry]:
     pat = glob.lower()
-    return (e for e in pk.entries if fnmatch.fnmatchcase(norm_path(e["name"]), pat))
+    return (e for e in pk.entries if fnmatch.fnmatchcase(norm_path(e.name), pat))
 
 
-def _loc_rows(pk: Any, result: GateResult, label: str) -> list[tuple[str, str]]:
+def _loc_rows(pk: Pack, result: GateResult, label: str) -> list[tuple[str, str]]:
     rows: list[tuple[str, str]] = []
     for e in pk.entries:
-        if norm_path(e["name"]).endswith(".loc"):
+        if norm_path(e.name).endswith(".loc"):
             try:
                 rows.extend(parse_loc(pk.read(e)))
             except ValueError as exc:
-                result.errors.append(f"unreadable loc in {label}: {e['name']} ({exc})")
+                result.errors.append(f"unreadable loc in {label}: {e.name} ({exc})")
     return rows
 
 
 def check_step(base_path: str | Path, out_path: str | Path, opts: GateOptions) -> GateResult:
     """Compare OUT against BASE under the rules in the module docstring."""
-    pack = _pack_module()
-    base, out = pack.Pack(str(base_path)), pack.Pack(str(out_path))
-    refs: list[Any] = []
-    try:
+    with contextlib.ExitStack() as stack:
+        base = stack.enter_context(Pack(base_path))
+        out = stack.enter_context(Pack(out_path))
+        refs = [stack.enter_context(Pack(p)) for p in opts.ref_packs] if opts.key_prefix else []
+
         res = GateResult()
         a, b = _entries(base), _entries(out)
-        res.removed = sorted(set(a) - set(b))
-        new = sorted(set(b) - set(a))
-        res.new = [(n, b[n]["size"]) for n in new]
-        res.changed = [n for n in a if n in b and (a[n]["size"] != b[n]["size"] or base.read(a[n]) != out.read(b[n]))]
-        res.untagged = [n for n in new if opts.tag not in base_name(n)]
+        new_keys = sorted(set(b) - set(a))
+        res.removed = sorted(a[k].name for k in set(a) - set(b))
+        res.new = [(b[k].name, b[k].size) for k in new_keys]
+        res.changed = sorted(
+            b[k].name for k in a if k in b and (a[k].size != b[k].size or base.read(a[k]) != out.read(b[k]))
+        )
+        res.untagged = [b[k].name for k in new_keys if opts.tag not in base_name(b[k].name)]
 
         if opts.key_prefix:
             res.keys_checked = True
             pattern = key_pattern(opts.key_prefix)
             exclude = re.compile(opts.key_exclude) if opts.key_exclude else None
-            refs = [pack.Pack(str(p)) for p in opts.ref_packs]
             known: set[str] = set()
             for pk in (base, out, *refs):
                 for e in _matching(pk, opts.key_table_glob):
                     known |= scan_keys(pk.read(e), pattern)
             res.known_keys = len(known)
             ref_glob = opts.ref_glob.lower()
-            for n in new:
-                if not fnmatch.fnmatchcase(norm_path(n), ref_glob):
+            for k_norm in new_keys:
+                entry = b[k_norm]
+                if not fnmatch.fnmatchcase(k_norm, ref_glob):
                     continue
-                for k in sorted(scan_keys(out.read(b[n]), pattern) - known):
+                for k in sorted(scan_keys(out.read(entry), pattern) - known):
                     if exclude is None or not exclude.match(k):
-                        res.unknown_keys.setdefault(k, []).append(n)
+                        res.unknown_keys.setdefault(k, []).append(entry.name)
 
         if opts.font is not None:
             res.font_checked = True
@@ -246,9 +236,6 @@ def check_step(base_path: str | Path, out_path: str | Path, opts: GateOptions) -
             res.glyphs_missing_base = len(miss_base)
             res.glyphs_new_missing = {ch: keys for ch, keys in miss_out.items() if ch not in miss_base}
         return res
-    finally:
-        for pk in (base, out, *refs):
-            pk.fh.close()
 
 
 def format_report(res: GateResult, opts: GateOptions) -> str:

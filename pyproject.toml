@@ -1,6 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "total-war-attila-map-mod-toolkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "Total War mod engineering kit: handbook, Lua save-state, bundler and linter, build-step gates, and the All Under Heaven (天下大同) campaign-map pipeline for ATTILA"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -18,9 +22,18 @@ dependencies = ["numpy>=2.0,<3", "scipy>=1.13,<2", "pillow>=10.3,<13"]
 dev = ["pytest==9.2.0", "ruff==0.17.6"]
 zh = ["opencc-python-reimplemented==0.1.7"]
 
+[project.scripts]
+twkit = "twkit.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit"
 Issues = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/issues"
+
+[tool.setuptools.packages.find]
+include = ["twkit*"]
+
+[tool.setuptools.package-data]
+twkit = ["lua/savestate/*.lua"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

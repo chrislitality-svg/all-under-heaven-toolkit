@@ -39,6 +39,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 _LONG_OPEN = re.compile(r"\[(=*)\[")
@@ -135,7 +136,16 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as e:
         print(f"BUNDLE_FAIL {e}", file=sys.stderr)
         return 1
-    a.out.write_text(block, encoding="utf-8", newline="\n")
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{a.out.name}.", suffix=".tmp", dir=str(a.out.parent))
+    tmp_path = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(block)
+        os.replace(tmp_path, a.out)
+    except Exception:
+        tmp_path.unlink(missing_ok=True)
+        raise
     sha = hashlib.sha256(block.encode("utf-8")).hexdigest()
     print(f"BUNDLE_DONE {sha[:8]} {a.out} ({len(block)} bytes)")
     return 0
