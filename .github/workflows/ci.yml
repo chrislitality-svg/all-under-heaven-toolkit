@@ -41,6 +41,8 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install -r requirements-dev.txt
+      - run: pip install --no-deps -e .
+      - run: twkit --version && twkit --help
       - run: pytest
 
   lua:

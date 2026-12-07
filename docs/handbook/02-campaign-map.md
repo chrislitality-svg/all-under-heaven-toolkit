@@ -227,6 +227,34 @@ Numbers below belong to ATTILA and to our map. The methods carry over to other T
 **How to verify:** Count floating or buried props per region before and after.
 **Applies to:** all Total War maps.
 
+### Cross-layer height-vs-texture mismatches: dry seabed puddles and underwater grass
+**Symptom:** Square water puddles appeared on dry land, and patches of grass appeared underwater along re-shaped coasts. Offline height checks passed because height alone looked valid.
+**Root cause:** Height edits moved pixels above or below the waterline without updating the ground/seabed tile list, or a coarse hex mask cut seabed tiles onto dry land. Checking one layer at a time cannot catch disagreement between height and surface textures.
+**Fix:** Run a fast (<5 s) cross-layer precheck before full renders that pairs height hillshade with the water surface and tile list: flag dry land carrying seabed textures, submerged pixels carrying land textures, and props sitting in water or on over-steep slopes. Run the precheck in regression mode (fail on newly introduced flags) so historical backlog items are tracked separately without blocking every incremental fix.
+**How to verify:** Fix the texture layer only, confirm the cross-layer pixel flag count drops, and verify army passability (`ppd`) remains byte-identical so no `startpos` rebuild is required.
+**Applies to:** all Total War maps.
+
+### Sea plane peeking beneath coastal land at low camera
+**Symptom:** At low camera angles, flat sea-water rectangles showed beneath coastal land and estuaries even though the terrain height was above sea level and offline top-down renders looked clean.
+**Root cause:** Custom terrain pipelines painted `lf_sea_height_map` (all 11 mip levels) across coastal land cells at sea level instead of dropping it far below ground, whereas vanilla keeps `lf_sea_height_map` at zero beneath land. Coarse water mips at oblique camera angles intersect low coastal relief.
+**Fix:** Push `lf_sea_height_map` (across all mips) down below terrain under land pixels while holding the drawn shoreline (`wet` mask) pixel-for-pixel identical, and never adjust terrain height just to hide a water-plane artifact.
+**How to verify:** Pixel-equal wet mask before and after, zero coastal land cells with sea height near ground, and low-angle in-game frames beside vanilla.
+**Applies to:** any Total War map that writes `lf_sea_height_map`.
+
+### Orphan old river channel inside a settlement footprint
+**Symptom:** An inland city could not be attacked or garrisoned in game even after repairing its settlement slots, opening passable flags, and passing standard connectivity gates.
+**Root cause:** Auditing the settlement footprint (`fp0`) per city showed 3 impassable cells belonging to a retired river channel from an earlier base map (drawn water + carved trough + pond), long after the live river had been rerouted 10–20 hexes north. Because the cells no longer belonged to any river record, river scripts missed them while `pathfinding.ppd` still marked them impassable.
+**Fix:** Remove orphan water artifacts (clear water surface, fill trough to surrounding ground, restore surface tiles), restore walkable land across the footprint plus a 1-hex buffer, and sweep the entire map for similar detached river remnants without moving the settlement or rebuilding `startpos` if logic is otherwise intact.
+**How to verify:** Gate every inland settlement footprint (`fp0` impassable count == 0; ports allowed only 1 sea-side cell) and confirm each city's HLP node sits on its landmass with at least two land exits.
+**Applies to:** any map with multi-round river edits.
+
+### Terminal lake perched higher than an adjacent basin
+**Symptom:** A river kept dropping out of builds for exceeding `uphill_tol`, and loosening the tolerance forced the river to hook awkwardly north and exceed vanilla river density.
+**Root cause:** The terminal lake cells sat higher than a neighbouring desert basin lying directly under the old river guide line, forcing any straight path out of the basin to climb 1,100–2,000 units. Vanilla terminal lakes sit at the local elevation minimum.
+**Fix:** Before tuning planner parameters, print the elevation profile along the river to locate the sill, and print an ASCII neighbourhood map (height, water, impassability, roads, footprints) around the lake. Either lower the lake/sill consistently or route guide waypoints (`via`) around the depression.
+**How to verify:** Uphill climb remains within vanilla tolerance, river density stays within the vanilla target, and the valley profile flows monotonically into the basin.
+**Applies to:** all procedural river planners.
+
 ### Two writers, one map
 **Symptom:** A second contributor's hand-over changed 7,964 pixels and 80 records inside the first contributor's protected area.
 **Root cause:** Protection used different units (hexes versus tile cells), and one step ignored the mask.

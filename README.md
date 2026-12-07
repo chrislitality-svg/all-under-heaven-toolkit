@@ -46,8 +46,9 @@ in 395 AD. It has three layers:
 
 | Layer | What you get | For whom |
 |---|---|---|
-| **[Handbook](docs/handbook/README.md)** | Ten chapters, about 200 pitfalls. Each one gives the symptom, root cause, fix, how to verify it and its scope: ATTILA only, or the whole series. | Anyone making a Total War mod |
-| **[`twkit/`](twkit)** | Reusable code: Lua save-state that survives the 64 KB limit, a Lua bundler that isolates failures, a Lua linter for engine pitfalls, a gate for database build steps. Tested in CI under Python and LuaJIT. | Modders with scripts and data |
+| **[Handbook](docs/handbook/README.md)** | Eleven chapters, ~200 pitfalls across the 6-phase mod lifecycle. Each entry gives symptom, cause, fix, verify and scope. | Anyone making a Total War mod |
+| **[`twkit/`](twkit/README.md)** | Reusable CLI & Python/Lua library: PFH4/PFH5 packs, source/anachronism audit, Lua save-state (>64 KB), isolated Lua bundler & linter, DB step gate, shipset collision check, `SHA256SUMS` pins, and PowerShell 5.1 release gate. | Modders with scripts, data & installers |
+| **[Templates](templates/README.md) & [Skill](skills/total-war-mod-engineering/SKILL.md)** | Drop-in specs, work-order briefs, delivery reports, release checklists, and AI agent workflow skill. | Teams & AI-assisted workflows |
 | **Campaign-map pipeline** | Compilers for every campaign-map binary, a deterministic terrain pipeline and nine map detectors calibrated on vanilla. | Map makers |
 
 > **No game files are included, and none ever will be.** Every tool reads *your own* installation.
@@ -55,29 +56,27 @@ in 395 AD. It has three layers:
 
 ## The lifecycle
 
-A mod is a pipeline. Every stage produces something you can check, and has a gate that must pass before
-the next stage. The game comes last, not first.
+A large mod runs as a 6-phase engineering pipeline: feasibility and historical verification first, four decoupled production lanes in the middle, single-owner packaging, and fail-fast layered testing at the end.
 
 ```mermaid
 flowchart LR
-    D[Design<br/><i>ch.05</i>] --> DA[Data &amp; text<br/><i>ch.04</i>]
-    DA --> S[Scripting<br/><i>ch.03</i>]
-    S --> M[Campaign map<br/><i>ch.02</i>]
-    M --> A[Units, UI, art<br/><i>ch.09</i>]
-    A --> B[Build<br/><i>ch.06</i>]
-    B --> T[Test<br/><i>ch.07</i>]
-    T --> R[Release<br/><i>ch.08</i>]
-    T -. one change per run .-> B
-    G{{Offline gates:<br/>step_gate · lua.lint · mapcheck · pytest}} -.-> B
+    P1[1. Feasibility<br/><i>ch.00 · pack</i>] --> P2[2. Sources &amp; Audit<br/><i>ch.05 · source-gate</i>]
+    P2 --> P3[3. Blueprint<br/><i>factions · balance · map</i>]
+    P3 --> P4[4. Parallel Lanes<br/><i>Map · 2D/UI · 3D · Data/Lua</i>]
+    P4 --> P5[5. Audit &amp; Package<br/><i>step/pack/pins/ps-gate</i>]
+    P5 --> P6[6. L0–L6 Test &amp; Release<br/><i>ch.07 · ch.08</i>]
+    P6 -. lessons become gates .-> P1
 ```
 
-| Stage | Gate before the next stage | Tool here |
+| Phase | Gate before the next phase | Tool &amp; template here |
 |---|---|---|
-| Data | Foreign keys resolve, every key has text, glyphs exist, a step touched only its own files | [`twkit.db.step_gate`](twkit/db/step_gate.py), [`tools/pack.py`](tools/pack.py) |
-| Scripting | Lint clean, mock run passes, each module loads on its own | [`twkit.lua.lint`](twkit/lua/lint.py), [`twkit.lua.bundle`](twkit/lua/bundle.py), [`twkit/lua/savestate`](twkit/lua/savestate) |
-| Map | Logic files agree; the new part scores like the untouched vanilla part | [`tools/mapcheck/`](tools/mapcheck), [`pytools/`](pytools), [`ref/esf_v2.py`](ref/esf_v2.py) |
-| Build | Pinned inputs, byte-identical reruns, every switch off = byte-identical | [`SHA256SUMS_*`](out/codex_tasks/terrain_v2), [`tools/pack_type_gate.py`](tools/pack_type_gate.py) |
-| Test | Evidence belongs to this run; intermittent faults are counted | [`tests/`](tests), [`tools/watchdog/`](tools/watchdog) |
+| 1. Feasibility | Hard limits probed; retail formats round-trip byte-identically; vanilla baselines measured | [`twkit.pack`](twkit/pack.py), [`01-feasibility-study.md`](templates/01-feasibility-study.md) |
+| 2. Sources &amp; Audit | Every row cites a source; zero anachronisms or posthumous names; unsure items marked `to_verify` | [`twkit.design.source_gate`](twkit/design/source_gate.py), [`02-historical-audit.md`](templates/02-historical-audit.md) |
+| 3. Blueprint | Factions, unit stats, mechanics, art checklists &amp; map graphs carry vanilla comparators | [`03-design-spec.md`](templates/03-design-spec.md), [`04-work-order-brief.md`](templates/04-work-order-brief.md) |
+| 4A–C. Map, 2D &amp; 3D | Logic agrees across files (`mapcheck` vs vanilla west); 1× icons &amp; 3D kits checked beside vanilla | [`tools/mapcheck/`](tools/mapcheck), [`pytools/`](pytools), [`ref/esf_v2.py`](ref/esf_v2.py) |
+| 4D. Data, Lua &amp; Loc | Tagged DB fragments, lint clean, isolated `loadstring+pcall` modules, `svchunk`, `.cuf` glyphs | [`twkit.lua`](twkit/lua/README.md), [`twkit.db.step_gate`](twkit/db/step_gate.py) |
+| 5. Integration &amp; Package | Single integrator; pinned `SHA256SUMS`; no duplicate paths; PowerShell 5.1/Batch installer clean | [`twkit.release`](twkit/release/README.md), [`tools/pack_type_gate.py`](tools/pack_type_gate.py) |
+| 6. L0–L6 Test &amp; Release | L0–L3 offline green, L4–L5 quiet game shots beside vanilla, L6 review, clean-machine install | [`tests/`](tests), [`tools/watchdog/`](tools/watchdog), [`07-release-checklist.md`](templates/07-release-checklist.md) |
 
 The seven principles behind all of it are in [chapter 01](docs/handbook/01-lifecycle.md).
 
@@ -272,21 +271,22 @@ git clone https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit.
 cd total-war-attila-map-mod-toolkit
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
+pip install --no-deps -e .               # installs the `twkit` CLI
 pytest                                   # synthetic fixtures only, no game needed
 luajit tests/lua/test_savestate.lua      # the Lua save-state suite (any Lua 5.1 works)
 ```
 
-Lint your own campaign scripts, and gate a build step:
+Run the `twkit` engineering gates across your own mod's lifecycle:
 
 ```bash
-python -m twkit.lua.lint path/to/campaign/scripts
-python -m twkit.db.step_gate before.pack after.pack --tag zz_mymod_int_units
-```
-
-Inspect any pack from your own install:
-
-```bash
-PYTHONPATH=tools python3 tools/pack.py "<path to>/data.pack" campaign_maps
+twkit pack info "<path to>/data.pack"
+twkit source-gate design/ --required-cols id,name,source --id-col id --ban-list design/ban.txt
+twkit lua-lint path/to/campaign/scripts
+twkit lua-bundle mechanics.json -o campaign/mymod_mechanics.lua
+twkit step-gate before.pack after.pack --tag zz_mymod_int_units
+twkit pack-check dist/ --require-type movie
+twkit pins create dist/ -o dist/SHA256SUMS --base-dir dist && twkit pins verify dist/SHA256SUMS --strict-extra dist
+twkit ps-gate dist/installers/
 ```
 
 Run the map gate on a campaign-map pack you built:
@@ -305,19 +305,23 @@ is not in the default Steam location.
 
 | Piece | Portability |
 |---|---|
-| Handbook principles (chapters 01, 06, 07, 10) | Any game mod |
-| `twkit.lua.bundle` | Any title with campaign Lua (`loadstring` + `pcall` are plain Lua 5.1) |
-| `twkit.lua.lint` | Any title. The `missing_api` list is for ATTILA, so set your own per title |
+| Handbook principles (chapters 00, 01, 05–10) & `templates/` | Any game mod |
+| `twkit pack`, `twkit pack-check`, `twkit step-gate` | Any unencrypted PFH4/PFH5 pack (ATTILA `.cuf` layout for `--font`) |
+| `twkit source-gate`, `twkit pins`, `twkit ps-gate` | Any mod (CSV/TSV/`.loc`/text audits, `SHA256SUMS`, Windows PS 5.1/Batch installers) |
+| `twkit lua-bundle` | Any title with campaign Lua (`loadstring` + `pcall` are plain Lua 5.1) |
+| `twkit lua-lint` | Any title. The `missing_api` list is for ATTILA, so set your own per title |
 | `twkit/lua/savestate` | Titles whose campaign manager keeps `cm.saved_values` in one string. Run the test against your title first |
-| `twkit.db.step_gate` | Any PFH4/PFH5 pack. The font check uses the ATTILA `.cuf` layout |
 | Campaign-map compilers and terrain pipeline | ATTILA. Other titles use related but different map formats |
 
 ## Repository layout
 
 ```text
-docs/handbook/    the Total War mod engineering handbook (10 chapters)
-twkit/            reusable modding library: lua/ (savestate, bundle, lint), db/ (step_gate)
-tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge
+docs/handbook/    the Total War mod engineering handbook (11 chapters, ch.00–10)
+twkit/            installable CLI & library: pack, design/source_gate, lua/, db/step_gate, release/
+templates/        drop-in specs, briefs, delivery reports & release checklists for Phases 1–6
+skills/           portable Agent Skill (total-war-mod-engineering)
+AGENTS.md         guardrails & verification commands for AI coding assistants
+tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge, watchdog/
 pytools/          T1–T4 format compilers, hexbuild, HLP, dynamic resources, build_mod orchestrator
 s0/tools/         map.hex reader/writer
 ref/              ESF reader (CA's LEB128 variant and node tree)

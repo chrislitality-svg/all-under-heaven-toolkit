@@ -40,36 +40,36 @@
 
 | 層 | 内容 | 対象 |
 |---|---|---|
-| **[ハンドブック](../handbook/README.md)** | 全 10 章、約 200 の落とし穴。それぞれに症状、根本原因、対処、確認方法、適用範囲（ATTILA だけか、シリーズ全体か）を記載。 | Total War の MOD を作るすべての人 |
-| **[`twkit/`](../../twkit)** | 再利用できるコード：64 KB の上限を越えて残せる Lua のセーブ状態、障害を隔離する Lua バンドラー、エンジンの落とし穴を調べる Lua リンター、データベースのビルドステップ用ゲート。CI で Python と LuaJIT によりテスト済み。 | スクリプトとデータを扱う MOD 作者 |
+| **[ハンドブック](../handbook/README.md)** | 全 11 章、6 フェーズの MOD ライフサイクルにまたがる約 200 の落とし穴。各項目に症状、原因、対処、確認方法、適用範囲を記載。 | Total War の MOD を作るすべての人 |
+| **[`twkit/`](../../twkit/README.md)** | 再利用できる CLI と Python/Lua ライブラリ：PFH4/PFH5 パック、出典・時代錯誤の監査、64 KB を越える Lua セーブ状態、障害を隔離する Lua バンドラーとリンター、DB ステップゲート、配布セットの衝突検査、`SHA256SUMS` による固定、PowerShell 5.1 のリリースゲート。 | スクリプト、データ、インストーラーを扱う MOD 作者 |
+| **[テンプレート](../../templates/README.md)と[スキル](../../skills/total-war-mod-engineering/SKILL.md)** | そのまま使える仕様書、作業指示書、納品レポート、リリースチェックリスト、AI エージェント用のワークフロースキル。 | チームと AI 支援のワークフロー |
 | **キャンペーンマップ・パイプライン** | キャンペーンマップの全バイナリのコンパイラ、決定的な地形パイプライン、バニラで較正した 9 つのマップ検出器。 | マップ制作者 |
 
 > **ゲームファイルは一切含みません。今後も含みません。** すべてのツールは*あなた自身の*インストールを読みます。パック、展開したアセット、ビルド成果物は、`.gitignore`、CI テスト、シークレットスキャンで防いでいます。
 
 ## ライフサイクル
 
-MOD はパイプラインです。各段階は確認できる成果物を出し、次の段階に進む前に通すべきゲートを持ちます。ゲームは最初ではなく、最後に来ます。
+大きな MOD は、6 フェーズのエンジニアリングパイプラインとして進めます。最初に実現可能性と史実の検証、中ほどに互いに切り離した 4 本の制作レーン、続いて担当者を 1 人に絞ったパッケージング、最後にすぐ失敗させる階層化テストです。
 
 ```mermaid
 flowchart LR
-    D[設計<br/><i>ch.05</i>] --> DA[データとテキスト<br/><i>ch.04</i>]
-    DA --> S[スクリプト<br/><i>ch.03</i>]
-    S --> M[キャンペーンマップ<br/><i>ch.02</i>]
-    M --> A[ユニット、UI、アート<br/><i>ch.09</i>]
-    A --> B[ビルド<br/><i>ch.06</i>]
-    B --> T[テスト<br/><i>ch.07</i>]
-    T --> R[リリース<br/><i>ch.08</i>]
-    T -. 1 回の実行で 1 つだけ変更 .-> B
-    G{{オフラインゲート:<br/>step_gate · lua.lint · mapcheck · pytest}} -.-> B
+    P1[1. 実現可能性<br/><i>ch.00 · pack</i>] --> P2[2. 出典と監査<br/><i>ch.05 · source-gate</i>]
+    P2 --> P3[3. 設計図<br/><i>勢力 · バランス · マップ</i>]
+    P3 --> P4[4. 並行レーン<br/><i>マップ · 2D/UI · 3D · データ/Lua</i>]
+    P4 --> P5[5. 監査とパッケージ<br/><i>step/pack/pins/ps-gate</i>]
+    P5 --> P6[6. L0–L6 テストとリリース<br/><i>ch.07 · ch.08</i>]
+    P6 -. 教訓をゲートにする .-> P1
 ```
 
-| 段階 | 次に進む前のゲート | このリポジトリのツール |
+| フェーズ | 次のフェーズに進む前のゲート | ここにあるツールとテンプレート |
 |---|---|---|
-| データ | 外部キーが解決できる、全キーにテキストがある、グリフが存在する、ステップは自分のファイルだけに触れる | [`twkit.db.step_gate`](../../twkit/db/step_gate.py), [`tools/pack.py`](../../tools/pack.py) |
-| スクリプト | Lint を通る、モック実行が通る、各モジュールが単独で読み込める | [`twkit.lua.lint`](../../twkit/lua/lint.py), [`twkit.lua.bundle`](../../twkit/lua/bundle.py), [`twkit/lua/savestate`](../../twkit/lua/savestate) |
-| マップ | ロジックファイル同士が一致する、新規部分がバニラの手つかずの部分と同じ得点になる | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
-| ビルド | 入力を固定、再実行でバイト単位一致、全スイッチをオフにするとバイト単位一致 | [`SHA256SUMS_*`](../../out/codex_tasks/terrain_v2), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
-| テスト | 証拠はその実行のものである、断続的な不具合は数える | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog) |
+| 1. 実現可能性 | ハードな上限を調べる、製品版フォーマットがバイト単位で往復一致する、バニラの基準値を測る | [`twkit.pack`](../../twkit/pack.py), [`01-feasibility-study.md`](../../templates/01-feasibility-study.md) |
+| 2. 出典と監査 | すべての行に出典がある、時代錯誤や没後の名前がゼロ、不確かな項目は `to_verify` と記す | [`twkit.design.source_gate`](../../twkit/design/source_gate.py), [`02-historical-audit.md`](../../templates/02-historical-audit.md) |
+| 3. 設計図 | 勢力、ユニット性能、メカニクス、アートのチェックリスト、マップのグラフにバニラの比較対象がある | [`03-design-spec.md`](../../templates/03-design-spec.md), [`04-work-order-brief.md`](../../templates/04-work-order-brief.md) |
+| 4A–C. マップ、2D、3D | ファイル間でロジックが一致する（バニラ西側との `mapcheck`）、等倍アイコンと 3D キットをバニラと並べて確認 | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
+| 4D. データ、Lua、テキスト | タグ付き DB 断片、Lint を通る、隔離した `loadstring+pcall` モジュール、`svchunk`、`.cuf` グリフ | [`twkit.lua`](../../twkit/lua/README.md), [`twkit.db.step_gate`](../../twkit/db/step_gate.py) |
+| 5. 統合とパッケージ | 統合担当は 1 人、`SHA256SUMS` で固定、パスの重複なし、PowerShell 5.1/Batch インストーラーに問題なし | [`twkit.release`](../../twkit/release/README.md), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
+| 6. L0–L6 テストとリリース | L0–L3 はオフラインで合格、L4–L5 は静かなゲーム画面をバニラと並べて確認、L6 はレビュー、クリーンな環境へのインストール | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog), [`07-release-checklist.md`](../../templates/07-release-checklist.md) |
 
 これらを支える 7 つの原則は[第 01 章](../handbook/01-lifecycle.md)にあります。
 
@@ -217,21 +217,22 @@ git clone https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit.
 cd total-war-attila-map-mod-toolkit
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
+pip install --no-deps -e .               # installs the `twkit` CLI
 pytest                                   # synthetic fixtures only, no game needed
 luajit tests/lua/test_savestate.lua      # the Lua save-state suite (any Lua 5.1 works)
 ```
 
-自分のキャンペーンスクリプトを lint し、ビルドステップをゲートにかけます。
+自分の MOD のライフサイクル全体で、`twkit` のエンジニアリングゲートを実行します。
 
 ```bash
-python -m twkit.lua.lint path/to/campaign/scripts
-python -m twkit.db.step_gate before.pack after.pack --tag zz_mymod_int_units
-```
-
-自分のインストールにあるパックを調べます。
-
-```bash
-PYTHONPATH=tools python3 tools/pack.py "<path to>/data.pack" campaign_maps
+twkit pack info "<path to>/data.pack"
+twkit source-gate design/ --required-cols id,name,source --id-col id --ban-list design/ban.txt
+twkit lua-lint path/to/campaign/scripts
+twkit lua-bundle mechanics.json -o campaign/mymod_mechanics.lua
+twkit step-gate before.pack after.pack --tag zz_mymod_int_units
+twkit pack-check dist/ --require-type movie
+twkit pins create dist/ -o dist/SHA256SUMS --base-dir dist && twkit pins verify dist/SHA256SUMS --strict-extra dist
+twkit ps-gate dist/installers/
 ```
 
 自分でビルドしたキャンペーンマップのパックに、マップゲートを実行します。
@@ -247,19 +248,23 @@ python3 tools/mapcheck/compare.py runs/mine/mapcheck.json runs/base/mapcheck.jso
 
 | 部品 | 移植性 |
 |---|---|
-| ハンドブックの原則（第 01、06、07、10 章） | あらゆるゲームの MOD |
-| `twkit.lua.bundle` | キャンペーン Lua を持つ任意のタイトル（`loadstring` + `pcall` は素の Lua 5.1） |
-| `twkit.lua.lint` | 任意のタイトル。`missing_api` のリストは ATTILA 用なので、タイトルごとに自分のものを設定してください |
+| ハンドブックの原則（第 00、01、05–10 章）と `templates/` | あらゆるゲームの MOD |
+| `twkit pack`, `twkit pack-check`, `twkit step-gate` | 暗号化されていない任意の PFH4/PFH5 パック（`--font` は ATTILA の `.cuf` レイアウト） |
+| `twkit source-gate`, `twkit pins`, `twkit ps-gate` | 任意の MOD（CSV/TSV/`.loc`/テキストの監査、`SHA256SUMS`、Windows の PS 5.1/Batch インストーラー） |
+| `twkit lua-bundle` | キャンペーン Lua を持つ任意のタイトル（`loadstring` + `pcall` は素の Lua 5.1） |
+| `twkit lua-lint` | 任意のタイトル。`missing_api` のリストは ATTILA 用なので、タイトルごとに自分のものを設定してください |
 | `twkit/lua/savestate` | キャンペーンマネージャーが `cm.saved_values` を 1 つの文字列で持つタイトル。先に自分のタイトルでテストを実行してください |
-| `twkit.db.step_gate` | 任意の PFH4/PFH5 パック。フォント検査は ATTILA の `.cuf` レイアウトを使います |
 | キャンペーンマップのコンパイラと地形パイプライン | ATTILA。他のタイトルのマップ形式は似ていますが異なります |
 
 ## リポジトリの構成
 
 ```text
-docs/handbook/    the Total War mod engineering handbook (10 chapters)
-twkit/            reusable modding library: lua/ (savestate, bundle, lint), db/ (step_gate)
-tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge
+docs/handbook/    the Total War mod engineering handbook (11 chapters, ch.00–10)
+twkit/            installable CLI & library: pack, design/source_gate, lua/, db/step_gate, release/
+templates/        drop-in specs, briefs, delivery reports & release checklists for Phases 1–6
+skills/           portable Agent Skill (total-war-mod-engineering)
+AGENTS.md         guardrails & verification commands for AI coding assistants
+tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge, watchdog/
 pytools/          T1–T4 format compilers, hexbuild, HLP, dynamic resources, build_mod orchestrator
 s0/tools/         map.hex reader/writer
 ref/              ESF reader (CA's LEB128 variant and node tree)

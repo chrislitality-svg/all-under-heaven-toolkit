@@ -1,16 +1,14 @@
 # Architecture
 
-The repository has three layers. The [handbook](handbook/README.md) explains the method. [`twkit/`](../twkit)
-holds the reusable code for any Total War mod: Lua save-state, the bundler and linter, and the build-step gate.
-The rest of this page describes the third layer, the All Under Heaven campaign-map pipeline, which is the
-largest worked example of the method.
+The repository has four layers. The [handbook](handbook/README.md) explains the 6-phase method, and [`templates/`](../templates/README.md) + [`skills/`](../skills/total-war-mod-engineering/SKILL.md) package it for drop-in reuse. [`twkit/`](../twkit/README.md) holds the installable CLI and reusable code for any Total War mod: PFH4/PFH5 pack I/O, historical source audit, Lua save-state, the bundler and linter, build-step gates, and release/installer gates. The rest of this page describes the All Under Heaven campaign-map pipeline, which is the largest worked example of the method.
 
 ```mermaid
 flowchart LR
-    subgraph K[twkit: any mod]
-        L1[lua.lint<br/>static checks] --> L2[lua.bundle<br/>isolated modules]
-        L2 --> L3[lua/savestate<br/>svchunk, svprune]
-        DB[db.step_gate<br/>pack in, pack out]
+    subgraph K[twkit CLI: any mod]
+        PKIO[pack<br/>PFH4/PFH5] --> SG[design.source_gate<br/>citations &amp; bans]
+        SG --> L1[lua.lint &amp; lua.bundle]
+        L1 --> L3[lua/savestate<br/>svchunk, svprune]
+        DB[db.step_gate<br/>pack in, pack out] --> REL[release gates<br/>pack_check · pins · ps51_gate]
     end
     subgraph P[Map pipeline: ATTILA]
         F[Format compilers] --> TV[Terrain v2 steps] --> MC[mapcheck D1–D9]

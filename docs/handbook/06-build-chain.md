@@ -374,3 +374,51 @@ echo $$ > .content_lock/pid
 **How to verify.** `df` returns to its pre-build level.
 
 **Applies to.** Any shared machine with large artifacts.
+
+### Cleanup traps: `du` on APFS clones, basename sweeps, and third-party sources
+
+**Symptom.** After deleting 200 GB of "unreferenced" intermediates, a rebuild failed looking for a third-party localisation pack, and `du` showed far more space freed than `df` reported.
+
+**Root cause.** Three traps combined: (1) `du` counts shared APFS clone blocks per copy, so deleting cloned packs frees far less disk than `du` totals; (2) full-path grep missed inputs assembled with `os.path.join(...)`; (3) size-and-age filters deleted `.venv` libraries, model weights, split-archive volumes, and downloaded third-party packs.
+
+**Fix.** Measure actual reclaimable private bytes (APFS clone-aware) and actual `df` free space. Sweep references by **basename** as well as full path before deleting any candidate. Unconditionally exclude `.venv`, `site-packages`, model weights (`.safetensors`, `.dylib`, `.so`), split-archive sets (keep or delete the whole volume group together), and third-party downloads. Always dry-run the entire build chain in a clean directory before purging old intermediates.
+
+**How to verify.** Dry-run the full chain after cleanup; confirm `df` free space matches expectations.
+
+**Applies to.** Any build environment on macOS APFS or with multi-gigabyte intermediate packs.
+
+### Parallel delta steps built on an old base break on compose
+
+**Symptom.** Running independent delta steps in parallel against an older base pack passed every unit gate, then failed when merged into a single chain.
+
+**Root cause.** Parallel patches baked in stale row anchors, conflicting assertions, or overlapping intents on the same tables and regions.
+
+**Fix.** Keep one integrator that replays steps sequentially on the current base. Any parallel worker produces a declarative delta or mask against a pinned base; if the base advances, rebase or regenerate against the new base before final composition.
+
+**How to verify.** Replay the full chain sequentially from pinned inputs with `set -euo pipefail` and confirm zero compose conflicts.
+
+**Applies to.** Any multi-worker mod build chain.
+
+### Stale task defaults silently break clean-room replays
+
+**Symptom.** Replaying the chain after archiving an old task directory failed midway even though every step had passed earlier.
+
+**Root cause.** Scripts kept default fallback paths pointing to previous working folders that happened to exist on the author's disk.
+
+**Fix.** Pass every input path explicitly from the chain manifest (pinned by SHA256), fail immediately if a fallback path would be used, and dry-run the entire chain once per batch in a clean staging directory with old task outputs moved aside.
+
+**How to verify.** A clean-room replay in a fresh staging folder succeeds from start to finish using only pinned inputs.
+
+**Applies to.** Any multi-step build script.
+
+### Recompute coordinate-pinned spawns whenever the map changes
+
+**Symptom.** After shifting coasts and region layouts in a new map version, scripted battles or starting events spawned armies in invalid or impassable hexes.
+
+**Root cause.** Event scripts hard-coded `(col, row)` hex coordinates computed against an earlier map revision.
+
+**Fix.** Ship the coordinate-recompute script alongside any script that hard-codes map hexes, recompute spawn clusters automatically whenever the map pack changes, and keep a coordinate-validity gate in the post-pack check chain.
+
+**How to verify.** Run the spawn-cluster gate against the final assembled map pack (`--x-pack`) after every map rebuild.
+
+**Applies to.** Any mod whose scripts spawn armies, props, or triggers at fixed coordinates.

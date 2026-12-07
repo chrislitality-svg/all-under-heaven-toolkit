@@ -40,36 +40,36 @@
 
 | 층 | 내용 | 대상 |
 |---|---|---|
-| **[핸드북](../handbook/README.md)** | 10개 장, 약 200개의 함정. 각 항목에 증상, 근본 원인, 해결, 확인 방법, 적용 범위(ATTILA만인지, 시리즈 전체인지)를 적었습니다. | Total War 모드를 만드는 모든 사람 |
-| **[`twkit/`](../../twkit)** | 재사용 가능한 코드: 64 KB 한계를 넘어도 살아남는 Lua 세이브 상태, 실패를 격리하는 Lua 번들러, 엔진의 함정을 잡는 Lua 린터, 데이터베이스 빌드 단계용 게이트. CI에서 Python과 LuaJIT으로 테스트합니다. | 스크립트와 데이터를 다루는 모더 |
+| **[핸드북](../handbook/README.md)** | 11개 장, 6단계 모드 수명 주기에 걸친 약 200개의 함정. 각 항목에 증상, 원인, 해결, 확인 방법, 적용 범위를 적었습니다. | Total War 모드를 만드는 모든 사람 |
+| **[`twkit/`](../../twkit/README.md)** | 재사용 가능한 CLI와 Python/Lua 라이브러리: PFH4/PFH5 팩, 출처·시대착오 감사, 64 KB를 넘는 Lua 세이브 상태, 실패를 격리하는 Lua 번들러와 린터, DB 단계 게이트, 배포 세트 충돌 검사, `SHA256SUMS` 고정, PowerShell 5.1 릴리스 게이트. | 스크립트, 데이터, 설치 프로그램을 다루는 모더 |
+| **[템플릿](../../templates/README.md)과 [스킬](../../skills/total-war-mod-engineering/SKILL.md)** | 바로 쓸 수 있는 명세서, 작업 지시서, 납품 보고서, 릴리스 체크리스트, AI 에이전트 워크플로 스킬. | 팀과 AI 지원 워크플로 |
 | **캠페인 지도 파이프라인** | 캠페인 지도 바이너리 전부의 컴파일러, 결정적 지형 파이프라인, 바닐라로 보정한 지도 검출기 9종. | 지도 제작자 |
 
 > **게임 파일은 전혀 포함하지 않으며, 앞으로도 포함하지 않습니다.** 모든 도구는 *직접 설치한* 게임을 읽습니다. 팩, 추출한 에셋, 빌드 결과물은 `.gitignore`, CI 테스트, 비밀 정보 스캔으로 막아 둡니다.
 
 ## 수명 주기
 
-모드는 파이프라인입니다. 각 단계는 확인할 수 있는 결과물을 내고, 다음 단계로 가기 전에 통과해야 하는 게이트가 있습니다. 게임은 처음이 아니라 마지막에 옵니다.
+큰 모드는 6단계 엔지니어링 파이프라인으로 진행합니다. 먼저 실현 가능성과 역사 검증, 중간에 서로 분리된 네 개의 제작 레인, 이어서 담당자 한 명이 맡는 패키징, 마지막으로 빠르게 실패하는 계층형 테스트입니다.
 
 ```mermaid
 flowchart LR
-    D[설계<br/><i>ch.05</i>] --> DA[데이터와 텍스트<br/><i>ch.04</i>]
-    DA --> S[스크립트<br/><i>ch.03</i>]
-    S --> M[캠페인 지도<br/><i>ch.02</i>]
-    M --> A[유닛, UI, 아트<br/><i>ch.09</i>]
-    A --> B[빌드<br/><i>ch.06</i>]
-    B --> T[테스트<br/><i>ch.07</i>]
-    T --> R[릴리스<br/><i>ch.08</i>]
-    T -. 한 번에 한 가지만 변경 .-> B
-    G{{오프라인 게이트:<br/>step_gate · lua.lint · mapcheck · pytest}} -.-> B
+    P1[1. 실현 가능성<br/><i>ch.00 · pack</i>] --> P2[2. 출처와 감사<br/><i>ch.05 · source-gate</i>]
+    P2 --> P3[3. 청사진<br/><i>세력 · 밸런스 · 지도</i>]
+    P3 --> P4[4. 병렬 레인<br/><i>지도 · 2D/UI · 3D · 데이터/Lua</i>]
+    P4 --> P5[5. 감사와 패키징<br/><i>step/pack/pins/ps-gate</i>]
+    P5 --> P6[6. L0–L6 테스트와 릴리스<br/><i>ch.07 · ch.08</i>]
+    P6 -. 교훈을 게이트로 .-> P1
 ```
 
-| 단계 | 다음 단계 전의 게이트 | 이 저장소의 도구 |
+| 단계 | 다음 단계 전의 게이트 | 여기 있는 도구와 템플릿 |
 |---|---|---|
-| 데이터 | 외래 키가 풀림, 모든 키에 텍스트가 있음, 글리프가 존재함, 단계는 자기 파일만 건드림 | [`twkit.db.step_gate`](../../twkit/db/step_gate.py), [`tools/pack.py`](../../tools/pack.py) |
-| 스크립트 | 린트 통과, 모의 실행 통과, 각 모듈이 단독으로 로드됨 | [`twkit.lua.lint`](../../twkit/lua/lint.py), [`twkit.lua.bundle`](../../twkit/lua/bundle.py), [`twkit/lua/savestate`](../../twkit/lua/savestate) |
-| 지도 | 로직 파일끼리 일치함, 새 부분이 손대지 않은 바닐라 부분과 같은 점수를 받음 | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
-| 빌드 | 입력 고정, 재실행 시 바이트 단위 일치, 모든 스위치를 끄면 바이트 단위 일치 | [`SHA256SUMS_*`](../../out/codex_tasks/terrain_v2), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
-| 테스트 | 증거가 이번 실행의 것임, 간헐적 오류는 횟수를 셈 | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog) |
+| 1. 실현 가능성 | 하드 한계를 확인함, 정식 출시 포맷이 바이트 단위로 왕복 일치함, 바닐라 기준값을 측정함 | [`twkit.pack`](../../twkit/pack.py), [`01-feasibility-study.md`](../../templates/01-feasibility-study.md) |
+| 2. 출처와 감사 | 모든 행에 출처가 있음, 시대착오나 사후 명칭이 0건, 불확실한 항목은 `to_verify`로 표시 | [`twkit.design.source_gate`](../../twkit/design/source_gate.py), [`02-historical-audit.md`](../../templates/02-historical-audit.md) |
+| 3. 청사진 | 세력, 유닛 능력치, 메카닉, 아트 체크리스트, 지도 그래프에 바닐라 비교 대상이 있음 | [`03-design-spec.md`](../../templates/03-design-spec.md), [`04-work-order-brief.md`](../../templates/04-work-order-brief.md) |
+| 4A–C. 지도, 2D, 3D | 파일 간 로직이 일치함(바닐라 서쪽과 비교한 `mapcheck`), 1배율 아이콘과 3D 키트를 바닐라 옆에 놓고 확인 | [`tools/mapcheck/`](../../tools/mapcheck), [`pytools/`](../../pytools), [`ref/esf_v2.py`](../../ref/esf_v2.py) |
+| 4D. 데이터, Lua, 텍스트 | 태그가 붙은 DB 조각, 린트 통과, 격리된 `loadstring+pcall` 모듈, `svchunk`, `.cuf` 글리프 | [`twkit.lua`](../../twkit/lua/README.md), [`twkit.db.step_gate`](../../twkit/db/step_gate.py) |
+| 5. 통합과 패키징 | 통합 담당은 한 명, `SHA256SUMS` 고정, 중복 경로 없음, PowerShell 5.1/Batch 설치 프로그램 이상 없음 | [`twkit.release`](../../twkit/release/README.md), [`tools/pack_type_gate.py`](../../tools/pack_type_gate.py) |
+| 6. L0–L6 테스트와 릴리스 | L0–L3 오프라인 통과, L4–L5 조용한 게임 화면을 바닐라 옆에서 확인, L6 리뷰, 깨끗한 환경에서 설치 | [`tests/`](../../tests), [`tools/watchdog/`](../../tools/watchdog), [`07-release-checklist.md`](../../templates/07-release-checklist.md) |
 
 이 모든 것의 바탕이 되는 일곱 가지 원칙은 [01장](../handbook/01-lifecycle.md)에 있습니다.
 
@@ -217,21 +217,22 @@ git clone https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit.
 cd total-war-attila-map-mod-toolkit
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
+pip install --no-deps -e .               # installs the `twkit` CLI
 pytest                                   # synthetic fixtures only, no game needed
 luajit tests/lua/test_savestate.lua      # the Lua save-state suite (any Lua 5.1 works)
 ```
 
-자신의 캠페인 스크립트를 린트하고, 빌드 단계에 게이트를 걸어 보세요.
+자신의 모드 수명 주기 전체에 걸쳐 `twkit` 엔지니어링 게이트를 실행하세요.
 
 ```bash
-python -m twkit.lua.lint path/to/campaign/scripts
-python -m twkit.db.step_gate before.pack after.pack --tag zz_mymod_int_units
-```
-
-자신의 설치본에 있는 팩을 살펴보세요.
-
-```bash
-PYTHONPATH=tools python3 tools/pack.py "<path to>/data.pack" campaign_maps
+twkit pack info "<path to>/data.pack"
+twkit source-gate design/ --required-cols id,name,source --id-col id --ban-list design/ban.txt
+twkit lua-lint path/to/campaign/scripts
+twkit lua-bundle mechanics.json -o campaign/mymod_mechanics.lua
+twkit step-gate before.pack after.pack --tag zz_mymod_int_units
+twkit pack-check dist/ --require-type movie
+twkit pins create dist/ -o dist/SHA256SUMS --base-dir dist && twkit pins verify dist/SHA256SUMS --strict-extra dist
+twkit ps-gate dist/installers/
 ```
 
 직접 빌드한 캠페인 지도 팩에 지도 게이트를 실행하세요.
@@ -247,19 +248,23 @@ python3 tools/mapcheck/compare.py runs/mine/mapcheck.json runs/base/mapcheck.jso
 
 | 구성 요소 | 이식성 |
 |---|---|
-| 핸드북 원칙(01, 06, 07, 10장) | 모든 게임의 모드 |
-| `twkit.lua.bundle` | 캠페인 Lua가 있는 모든 타이틀(`loadstring` + `pcall`은 평범한 Lua 5.1) |
-| `twkit.lua.lint` | 모든 타이틀. `missing_api` 목록은 ATTILA용이므로 타이틀마다 직접 설정하세요 |
+| 핸드북 원칙(00, 01, 05–10장)과 `templates/` | 모든 게임의 모드 |
+| `twkit pack`, `twkit pack-check`, `twkit step-gate` | 암호화되지 않은 모든 PFH4/PFH5 팩(`--font`는 ATTILA의 `.cuf` 레이아웃) |
+| `twkit source-gate`, `twkit pins`, `twkit ps-gate` | 모든 모드(CSV/TSV/`.loc`/텍스트 감사, `SHA256SUMS`, Windows PS 5.1/Batch 설치 프로그램) |
+| `twkit lua-bundle` | 캠페인 Lua가 있는 모든 타이틀(`loadstring` + `pcall`은 평범한 Lua 5.1) |
+| `twkit lua-lint` | 모든 타이틀. `missing_api` 목록은 ATTILA용이므로 타이틀마다 직접 설정하세요 |
 | `twkit/lua/savestate` | campaign manager가 `cm.saved_values`를 하나의 문자열로 보관하는 타이틀. 먼저 자신의 타이틀에서 테스트를 실행하세요 |
-| `twkit.db.step_gate` | 모든 PFH4/PFH5 팩. 글꼴 검사는 ATTILA의 `.cuf` 레이아웃을 사용합니다 |
 | 캠페인 지도 컴파일러와 지형 파이프라인 | ATTILA. 다른 타이틀의 지도 포맷은 비슷하지만 다릅니다 |
 
 ## 저장소 구성
 
 ```text
-docs/handbook/    the Total War mod engineering handbook (10 chapters)
-twkit/            reusable modding library: lua/ (savestate, bundle, lint), db/ (step_gate)
-tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge
+docs/handbook/    the Total War mod engineering handbook (11 chapters, ch.00–10)
+twkit/            installable CLI & library: pack, design/source_gate, lua/, db/step_gate, release/
+templates/        drop-in specs, briefs, delivery reports & release checklists for Phases 1–6
+skills/           portable Agent Skill (total-war-mod-engineering)
+AGENTS.md         guardrails & verification commands for AI coding assistants
+tools/            pack I/O, mapcheck gates, map11lib coast helpers, RPFM bridge, watchdog/
 pytools/          T1–T4 format compilers, hexbuild, HLP, dynamic resources, build_mod orchestrator
 s0/tools/         map.hex reader/writer
 ref/              ESF reader (CA's LEB128 variant and node tree)

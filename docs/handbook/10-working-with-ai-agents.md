@@ -250,3 +250,21 @@ One developer built this mod in about 40 days by running several AI coding agent
 **Fix:** Every claim needs a check you can rerun. Change one factor at a time; bisect. Re-check a root cause drawn from one diff before acting. Use fast proxies to narrow the search and accept on the full build. Re-measure on the files that ship. Before building on a measurement, confirm with two or three frames (one with the feature, one without) that it is what the game shows.
 **How to verify:** For each claim in a report, find the command that confirms it.
 **Applies to:** any software project.
+
+### Check a headless worker is still alive 20 seconds after launch
+**Symptom:** Two of four parallel headless worker jobs exited in their first second with an unsupported-model error while the launcher printed "started" and wrote a PID file, leaving the orchestrator waiting for a dead task.
+**Root cause:** Headless CLI runners fail fast and silently on invalid model flags, auth expiration, or sandbox errors after the launcher detaches.
+**Fix:** After launching any background agent job, wait ~20 seconds and verify `ps -p <pid>` is still running before registering it in the active queue or reporting it as started. If dead, read `run.log` immediately.
+**How to verify:** Intentionally launch a dry-run with an invalid model name; the launcher wrapper flags failure within 25 seconds instead of registering a ghost job.
+**Applies to:** any headless agent runner.
+
+### Never delete a shared intermediate folder without checking downstream sessions
+**Symptom:** Archiving an 18 GB intermediate directory broke a parallel map-assembly session whose replay script read directly from that directory.
+**Root cause:** Parallel sessions referenced a sibling session's working outputs by path without copying or pinning them.
+**Fix:** Before deleting any working directory, grep all active task folders and logs by directory name and basename (`rg -F`). Downstream consumers must clone (`cp -c` on APFS) or copy pinned inputs into their own input directory rather than reading another session's mutable workspace.
+**How to verify:** Every worker brief and delivery note requires copying pinned inputs into the consumer's local input folder.
+**Applies to:** multi-session builds on one machine.
+
+## Drop-in templates and skill
+
+Reusable starter files for adopting this workflow live in [`templates/`](../../templates/README.md) (`01-feasibility-study.md` through `07-release-checklist.md`), [`AGENTS.md`](../../AGENTS.md), and the portable Agent Skill [`skills/total-war-mod-engineering/SKILL.md`](../../skills/total-war-mod-engineering/SKILL.md).

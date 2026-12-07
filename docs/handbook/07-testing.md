@@ -354,3 +354,34 @@ Subtract vanilla's own faults. Audit the pack set you ship, not a developer fold
 **How to verify.** Replay the escape against the new mechanism. It must catch it.
 
 **Applies to.** Any project with several people or agents.
+
+### Judge settlement visuals only on post-hook map packs
+
+**Symptom.** Reviewers spent time diagnosing missing walls or mis-placed town props on intermediate build packs that had not yet run the final settlement-hook pass.
+
+**Root cause.** Earlier intermediate `east` packs omit post-hook settlement footprint and prop adjustments that run later during final `x` pack assembly.
+
+**Fix.** Never sign off or file visual bugs on settlement appearance from pre-hook intermediate packs. Gate visual inspection so town shots are captured only from post-hook assembled packs.
+
+**How to verify.** The capture wrapper records the pack SHA256 and refuses to run town-visual comparisons unless the pack is produced by the post-hook stage.
+
+**Applies to.** Any multi-stage map pipeline where hooks alter settlement art.
+
+### A seven-level fail-fast verification ladder (L0–L6)
+
+**Symptom.** Expensive 10-minute in-game test slots were wasted catching missing textures, Lua syntax errors, and broken coordinates that milliseconds of offline checks could have blocked.
+
+**Root cause.** Testing started at the game launch instead of filtering defects cheaply first.
+
+**Fix.** Enforce a strict fail-fast ladder where each level blocks the next:
+- **L0 — Build & Hygiene Invariants**: `float32`/vectorized map math, ROI isolation, atomic file writes, `SHA256SUMS` pinned inputs, `twkit source-gate`, `twkit lua-lint`, `twkit ps-gate`.
+- **L1 — Second-Level Prechecks (1–5 s)**: Cross-layer height-vs-texture precheck, `twkit step-gate`, `twkit pack-check`.
+- **L2 — Local Preview (< 1 min)**: Local 3D mesh ROI viewer for terrain spikes/stair-steps; 1× scale preview for UI/icons/cards.
+- **L3 — Full Offline Logic & Mock Suite (minutes)**: `mapcheck` D1–D9 calibrated against vanilla, byte-identical logic checks on art-only patches, fleet/road connectivity, LuaJIT mock campaign manager (`svchunk`), `twkit pins --strict-extra`.
+- **L4 — Headless Game Automation (7–10 min/run)**: Automated attack sweep on changed towns (stop on first fail), siege load, amphibious landing, spawn checks, gated by `tools/watchdog/fg_load.sh`.
+- **L5 — Fixed-Camera Shots & Diff Heatmaps**: Same camera, season, and turn side-by-side with retail vanilla, plus blurred/morphological diff heatmaps confirming changes landed where intended.
+- **L6 — Human Aesthetic & Trade-Off Review**: Only subjective look and global trade-offs reach the project owner after L0–L5 are green.
+
+**How to verify.** Every build report records the highest gate reached; no L4/L5 game slot is queued without L0–L3 PASS lines.
+
+**Applies to.** Any medium-to-large Total War mod.
