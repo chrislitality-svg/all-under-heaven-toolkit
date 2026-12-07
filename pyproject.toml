@@ -1,5 +1,5 @@
 [project]
-name = "all-under-heaven-toolkit"
+name = "total-war-attila-map-mod-toolkit"
 version = "0.1.0"
 description = "Total War mod engineering kit: handbook, Lua save-state, bundler and linter, build-step gates, and the All Under Heaven (天下大同) campaign-map pipeline for ATTILA"
 readme = "README.md"
@@ -19,8 +19,8 @@ dev = ["pytest==9.2.0", "ruff==0.17.6"]
 zh = ["opencc-python-reimplemented==0.1.7"]
 
 [project.urls]
-Homepage = "https://github.com/chrislitality-svg/all-under-heaven-toolkit"
-Issues = "https://github.com/chrislitality-svg/all-under-heaven-toolkit/issues"
+Homepage = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit"
+Issues = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/issues"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

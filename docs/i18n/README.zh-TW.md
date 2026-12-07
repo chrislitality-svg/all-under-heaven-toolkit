@@ -2,7 +2,7 @@
   <img src="../images/hero.jpg" alt="帶淡淡六角網格的東亞水墨戰役地圖" width="100%">
 </p>
 
-<h1 align="center">天下大同工具鏈（All Under Heaven Toolkit）</h1>
+<h1 align="center">Total War: ATTILA 地圖 Mod 工具鏈</h1>
 
 <p align="center">
   <b>像做軟體一樣做全面戰爭 mod。</b><br>
@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/chrislitality-svg/all-under-heaven-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/all-under-heaven-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
@@ -213,8 +213,8 @@ sequenceDiagram
 ## 快速開始
 
 ```bash
-git clone https://github.com/chrislitality-svg/all-under-heaven-toolkit.git
-cd all-under-heaven-toolkit
+git clone https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit.git
+cd total-war-attila-map-mod-toolkit
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
 pytest                                   # synthetic fixtures only, no game needed
