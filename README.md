@@ -21,9 +21,12 @@
 
 <p align="center">
   <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chrislitality-svg/total-war-attila-map-mod-toolkit?label=release"></a>
+  <a href="https://github.com/chrislitality-svg/all-under-heaven-release/releases"><img alt="All Under Heaven Mod" src="https://img.shields.io/badge/All%20Under%20Heaven-Play%20Mod%20(macOS)-b8860b"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-NC%20Share--Alike-4c1"></a>
 </p>
 
 ---
@@ -42,7 +45,7 @@ several people (or AI agents) working at once, the same three things keep going 
 
 This repository is how we got out of that while building
 *[All Under Heaven (天下大同)](#the-case-study-all-under-heaven)*, a free ATTILA mod that adds East Asia
-in 395 AD. It has three layers:
+in 395 AD. It has four layers:
 
 | Layer | What you get | For whom |
 |---|---|---|
@@ -149,6 +152,10 @@ from the Tarim Basin to Japan, with new provinces, rivers, mountain ranges, road
 One developer built it in about 40 days, working with several AI coding assistants
 (Claude, Codex, Antigravity, GLM). Most of the handbook was learned on it. The map pipeline below is its
 largest single piece of code.
+
+> **Want to play the mod itself?** Download the macOS Beta release from
+> [all-under-heaven-release](https://github.com/chrislitality-svg/all-under-heaven-release/releases),
+> or follow the development log at [huyicun.cloud/theword](https://www.huyicun.cloud/theword/).
 
 | Part | What it does | Where |
 |---|---|---|
@@ -333,7 +340,7 @@ docs/             architecture, design principles, diagrams, translations
 
 <p align="center"><img src="docs/diagrams/grids.svg" alt="The four coordinate grids of one campaign map" width="100%"></p>
 
-More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md)
+More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](docs/DESIGN_PRINCIPLES.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ## Limits — please read
 
@@ -342,7 +349,7 @@ More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DESIGN_PRINCI
   modules carry round suffixes (`_r4`, `_d10`). The latest round is the one the manifests pin.
 - **Map constants belong to our map.** The map is 2040×880 hexes and the east starts at hex column 940. The
   methods are general, but the numbers are not.
-- **Verified on ATTILA.** Development ran on the Feral macOS build, and the mod ships for Windows. Every
+- **Verified on ATTILA.** Development ran on the Feral macOS build (where the first public beta of *All Under Heaven* currently ships); the Windows packaging gates (`twkit ps-gate`) are prepared for the upcoming Windows release. Every
   handbook entry states its scope. Treat "probably the same in other titles" as a hypothesis to test.
 - The terrain pipeline cannot run end to end without game-derived inputs, and we cannot ship those.
 - The mod's own mechanics, tables and text are not here. `twkit` holds the general-purpose parts, rewritten
