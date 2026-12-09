@@ -21,9 +21,12 @@
 
 <p align="center">
   <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chrislitality-svg/total-war-attila-map-mod-toolkit?label=release"></a>
+  <a href="https://github.com/chrislitality-svg/all-under-heaven-release/releases"><img alt="All Under Heaven Mod" src="https://img.shields.io/badge/All%20Under%20Heaven-Play%20Mod%20(macOS)-b8860b"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-NC%20Share--Alike-4c1"></a>
 </p>
 
 ---
@@ -36,7 +39,7 @@
 - **게임이 유일한 테스트입니다.** 확인할 때마다 실행, 로딩 화면, 그리고 지켜보는 사람이 필요해서, 결국 플레이어가 문제를 찾아냅니다.
 - **수정이 정착하지 않습니다.** 같은 함정이 몇 주마다 돌아오고, 그때마다 다른 사람이 밟습니다.
 
-이 저장소는 서기 395년의 동아시아를 더하는 ATTILA용 무료 모드 *[천하대동](#사례-연구-천하대동)*을 만들면서 이 문제에서 벗어난 방법을 담고 있습니다. 세 개의 층이 있습니다.
+이 저장소는 서기 395년의 동아시아를 더하는 ATTILA용 무료 모드 *[천하대동](#사례-연구-천하대동)*을 만들면서 이 문제에서 벗어난 방법을 담고 있습니다. 네 개의 층이 있습니다.
 
 | 층 | 내용 | 대상 |
 |---|---|---|
@@ -117,6 +120,8 @@ python -m twkit.db.step_gate base.pack out.pack --tag zz_mymod_int_factions \
 ## 사례 연구: 천하대동
 
 *천하대동(天下大同)*은 **Total War: ATTILA**용 무료 모드입니다. 타림 분지부터 일본까지, 새 주(州), 강, 산맥, 도로, 관문, 만리장성을 캠페인 지도의 동아시아에 더합니다. 개발자 한 명이 약 40일 만에 만들었고, 여러 AI 코딩 도우미(Claude, Codex, Antigravity, GLM)와 함께 작업했습니다. 핸드북의 대부분은 이 모드에서 배운 것입니다. 아래의 지도 파이프라인이 그중 가장 큰 코드입니다.
+
+> **모드 자체를 플레이하고 싶다면?** [all-under-heaven-release](https://github.com/chrislitality-svg/all-under-heaven-release/releases)에서 macOS 공개 베타 빌드를 다운로드하거나 [huyicun.cloud/theword](https://www.huyicun.cloud/theword/)에서 개발 일지를 확인하세요.
 
 | 구성 | 역할 | 위치 |
 |---|---|---|
@@ -276,13 +281,13 @@ docs/             architecture, design principles, diagrams, translations
 
 <p align="center"><img src="../diagrams/grids.svg" alt="하나의 전역 지도가 가진 네 가지 좌표 격자" width="100%"></p>
 
-자세한 내용: [docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md)
+자세한 내용: [docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md) · [CHANGELOG.md](../../CHANGELOG.md)
 
 ## 한계 — 꼭 읽어 주세요
 
 - **`twkit/`은 깔끔한 부분입니다.** 작고, 문서화되어 있고, 테스트됩니다. 지도 파이프라인은 연구용 코드이며, 사람과 AI가 시간에 쫓기며 함께 만들었습니다. 주석 일부는 중국어이고, 많은 모듈에 라운드 접미사(`_r4`, `_d10`)가 붙어 있습니다. 매니페스트가 고정하는 것은 가장 최근 라운드입니다.
 - **지도 상수는 우리 지도의 것입니다.** 지도는 2040×880 육각 칸이고, 동쪽은 육각 칸 940열에서 시작합니다. 방법은 일반적이지만, 숫자는 그렇지 않습니다.
-- **ATTILA에서 검증했습니다.** 개발은 Feral의 macOS 빌드에서 했고, 모드는 Windows용으로 배포합니다. 핸드북의 모든 항목에 적용 범위가 적혀 있습니다. "다른 타이틀에서도 아마 같을 것"이라는 말은 시험해 볼 가설로 다루세요.
+- **ATTILA에서 검증했습니다.** 개발은 Feral의 macOS 빌드에서 진행했으며(현재 *천하대동* 첫 공개 베타도 macOS용으로 배포 중), `twkit ps-gate` 등 Windows 패키징 게이트는 향후 Windows용 배포를 위해 마련되어 있습니다. 핸드북의 모든 항목에 적용 범위가 적혀 있습니다. "다른 타이틀에서도 아마 같을 것"이라는 말은 시험해 볼 가설로 다루세요.
 - 지형 파이프라인은 게임에서 얻은 입력이 없으면 처음부터 끝까지 실행할 수 없고, 그 입력은 우리가 배포할 수 없습니다.
 - 이 모드 자체의 메커니즘, 테이블, 텍스트는 여기에 없습니다. `twkit`에는 범용 부분만 있으며, 어떤 모드에서도 동작하도록 다시 썼습니다.
 

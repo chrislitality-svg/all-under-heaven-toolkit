@@ -21,9 +21,12 @@
 
 <p align="center">
   <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chrislitality-svg/total-war-attila-map-mod-toolkit?label=release"></a>
+  <a href="https://github.com/chrislitality-svg/all-under-heaven-release/releases"><img alt="All Under Heaven Mod" src="https://img.shields.io/badge/All%20Under%20Heaven-Play%20Mod%20(macOS)-b8860b"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-NC%20Share--Alike-4c1"></a>
 </p>
 
 ---
@@ -36,7 +39,7 @@
 - **游戏是唯一的测试。** 每次检查都要启动一次、过一次加载画面、再有人盯着看，结果问题都由玩家发现。
 - **修复留不住。** 同一个坑每隔几周就回来，每次又被另一个人撞上。
 
-这个仓库记录了我们在制作《*[天下大同](#案例研究天下大同)*》时如何走出这个困境。《天下大同》是一个免费的阿提拉 mod，加入了公元 395 年的东亚。仓库分三层：
+这个仓库记录了我们在制作《*[天下大同](#案例研究天下大同)*》时如何走出这个困境。《天下大同》是一个免费的阿提拉 mod，加入了公元 395 年的东亚。仓库分四层：
 
 | 层 | 内容 | 适合谁 |
 |---|---|---|
@@ -117,6 +120,8 @@ python -m twkit.db.step_gate base.pack out.pack --tag zz_mymod_int_factions \
 ## 案例研究：天下大同
 
 《天下大同》是《**全面战争：阿提拉**》的免费 mod。它在战役地图上加入东亚，西起塔里木盆地，东到日本，有新的省份、河流、山脉、道路、关隘和长城。一名开发者在约 40 天内完成，期间和多个 AI 编程助手（Claude、Codex、Antigravity、GLM）合作。手册里的大部分内容都是在做它的过程中学到的。下面的地图流水线是它最大的一块代码。
+
+> **想直接体验模组本身？** 前往 [all-under-heaven-release](https://github.com/chrislitality-svg/all-under-heaven-release/releases) 下载 macOS 测试版安装包，或在 [huyicun.cloud/theword](https://www.huyicun.cloud/theword/) 查看开发日志。
 
 | 部分 | 做什么 | 位置 |
 |---|---|---|
@@ -276,13 +281,13 @@ docs/             架构、设计原则、示意图与多语言译本
 
 <p align="center"><img src="../diagrams/grids.svg" alt="同一张战役地图的四套坐标网格" width="100%"></p>
 
-更多细节：[docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md)
+更多细节：[docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md) · [CHANGELOG.md](../../CHANGELOG.md)
 
 ## 局限，请务必阅读
 
 - **`twkit/` 是整洁的部分。** 它小巧、有文档、有测试。地图流水线是研究性质的代码，由人和 AI 在时间压力下一起写成。注释一部分是中文，很多模块带有轮次后缀（`_r4`、`_d10`）。清单固定的是最新一轮。
 - **地图常数属于我们自己的地图。** 地图大小是 2040×880 个六角格，东部从六角格第 940 列开始。方法是通用的，数字不是。
-- **在阿提拉上验证过。** 开发在 Feral 的 macOS 版上进行，mod 面向 Windows 发布。手册的每个条目都写明适用范围。对“其他作品里大概也一样”这种说法，请当作待验证的假设。
+- **在阿提拉上验证过。** 开发在 Feral 的 macOS 版上进行（《天下大同》首个公开测试版当前也发布于 macOS），而 `twkit ps-gate` 等 Windows 打包闸门则是为后续 Windows 版准备的。手册的每个条目都写明适用范围。对“其他作品里大概也一样”这种说法，请当作待验证的假设。
 - 没有从游戏中得到的输入，地形流水线无法端到端运行，而这些输入我们不能提供。
 - 这个 mod 自己的机制、数据表和文本不在这里。`twkit` 只收通用的部分，并且已改写成可用于任何 mod。
 

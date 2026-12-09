@@ -21,9 +21,12 @@
 
 <p align="center">
   <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chrislitality-svg/total-war-attila-map-mod-toolkit?label=release"></a>
+  <a href="https://github.com/chrislitality-svg/all-under-heaven-release/releases"><img alt="All Under Heaven Mod" src="https://img.shields.io/badge/All%20Under%20Heaven-Play%20Mod%20(macOS)-b8860b"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-NC%20Share--Alike-4c1"></a>
 </p>
 
 ---
@@ -36,7 +39,7 @@
 - **遊戲是唯一的測試。** 每次檢查都要啟動一次、跑一次載入畫面、再有人盯著看，結果問題都由玩家發現。
 - **修正留不住。** 同一個坑每隔幾週就回來，每次又被另一個人踩到。
 
-這個儲存庫記錄了我們在製作《*[天下大同](#案例研究天下大同)*》時如何走出這個困境。《天下大同》是一個免費的阿提拉 mod，加入了公元 395 年的東亞。儲存庫分三層：
+這個儲存庫記錄了我們在製作《*[天下大同](#案例研究天下大同)*》時如何走出這個困境。《天下大同》是一個免費的阿提拉 mod，加入了公元 395 年的東亞。儲存庫分四層：
 
 | 層 | 內容 | 適合誰 |
 |---|---|---|
@@ -117,6 +120,8 @@ python -m twkit.db.step_gate base.pack out.pack --tag zz_mymod_int_factions \
 ## 案例研究：天下大同
 
 《天下大同》是《**全面戰爭：阿提拉**》的免費 mod。它在戰役地圖上加入東亞，西起塔里木盆地，東到日本，有新的省份、河流、山脈、道路、關隘和長城。一名開發者在約 40 天內完成，期間與多個 AI 程式設計助手（Claude、Codex、Antigravity、GLM）合作。手冊裡的大部分內容都是在做它的過程中學到的。下面的地圖流水線是它最大的一塊程式碼。
+
+> **想直接遊玩模組本身？** 請至 [all-under-heaven-release](https://github.com/chrislitality-svg/all-under-heaven-release/releases) 下載 macOS 公開測試版安裝包，或在 [huyicun.cloud/theword](https://www.huyicun.cloud/theword/) 閱讀開發日誌。
 
 | 部分 | 做什麼 | 位置 |
 |---|---|---|
@@ -276,13 +281,13 @@ docs/             架構、設計原則、示意圖與多語言譯本
 
 <p align="center"><img src="../diagrams/grids.svg" alt="同一張戰役地圖的四套座標網格" width="100%"></p>
 
-更多細節：[docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md)
+更多細節：[docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md) · [CHANGELOG.md](../../CHANGELOG.md)
 
 ## 侷限，請務必閱讀
 
 - **`twkit/` 是整潔的部分。** 它小巧、有文件、有測試。地圖流水線是研究性質的程式碼，由人和 AI 在時間壓力下一起寫成。註解有一部分是中文，很多模組帶有輪次後綴（`_r4`、`_d10`）。清單固定的是最新一輪。
 - **地圖常數屬於我們自己的地圖。** 地圖大小是 2040×880 個六角格，東部從六角格第 940 欄開始。方法是通用的，數字不是。
-- **在阿提拉上驗證過。** 開發在 Feral 的 macOS 版上進行，mod 面向 Windows 發布。手冊的每個條目都寫明適用範圍。對「其他作品裡大概也一樣」這種說法，請當作待驗證的假設。
+- **在阿提拉上驗證過。** 開發在 Feral 的 macOS 版上進行（《天下大同》首個公開測試版目前亦發布於 macOS），而 `twkit ps-gate` 等 Windows 打包閘門則是為後續 Windows 版準備的。手冊的每個條目都寫明適用範圍。對「其他作品裡大概也一樣」這種說法，請當作待驗證的假設。
 - 沒有從遊戲中取得的輸入，地形流水線無法端到端執行，而這些輸入我們不能提供。
 - 這個 mod 自己的機制、資料表和文字不在這裡。`twkit` 只收通用的部分，並且已改寫成可用於任何 mod。
 

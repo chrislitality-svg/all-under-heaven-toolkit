@@ -21,7 +21,9 @@ Thank you for helping. This toolkit grew fast, and careful contributions make it
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements-dev.txt
-ruff check . && ruff check --select E,F,W,I,B,UP tests && pytest
+pip install --no-deps -e .
+ruff check . && ruff check --select E,F,W,I,B,UP tests twkit && ruff format --check tests twkit
+pytest && luajit tests/lua/test_savestate.lua && twkit --version
 ```
 
 ## Tests

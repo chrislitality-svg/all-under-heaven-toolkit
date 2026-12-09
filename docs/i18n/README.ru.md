@@ -21,9 +21,12 @@
 
 <p align="center">
   <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chrislitality-svg/total-war-attila-map-mod-toolkit?label=release"></a>
+  <a href="https://github.com/chrislitality-svg/all-under-heaven-release/releases"><img alt="All Under Heaven Mod" src="https://img.shields.io/badge/All%20Under%20Heaven-Play%20Mod%20(macOS)-b8860b"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-NC%20Share--Alike-4c1"></a>
 </p>
 
 ---
@@ -36,7 +39,7 @@
 - **Единственный тест — это игра.** Каждая проверка стоит запуска, экрана загрузки и человека, который смотрит, поэтому проблемы находят игроки.
 - **Исправления не держатся.** Одна и та же ловушка возвращается каждые несколько недель, и на неё наступает кто-то другой.
 
-Этот репозиторий — то, как мы выбрались из этого, пока делали *[«Всё Под Небесами» (天下大同)](#кейс-всё-под-небесами)*, бесплатный мод для ATTILA, добавляющий Восточную Азию 395 года н. э. В нём три слоя:
+Этот репозиторий — то, как мы выбрались из этого, пока делали *[«Всё Под Небесами» (天下大同)](#кейс-всё-под-небесами)*, бесплатный мод для ATTILA, добавляющий Восточную Азию 395 года н. э. В нём четыре слоя:
 
 | Слой | Что вы получите | Для кого |
 |---|---|---|
@@ -117,6 +120,8 @@ python -m twkit.db.step_gate base.pack out.pack --tag zz_mymod_int_factions \
 ## Кейс: Всё Под Небесами
 
 *«Всё Под Небесами» (天下大同)* — бесплатный мод для **Total War: ATTILA**. Он добавляет на кампанийную карту Восточную Азию от Таримской впадины до Японии: новые провинции, реки, горные хребты, дороги, перевалы и Великую стену. Один разработчик сделал его примерно за 40 дней вместе с несколькими ИИ-ассистентами для программирования (Claude, Codex, Antigravity, GLM). Большая часть руководства написана по опыту этой работы. Конвейер карты ниже — самый большой фрагмент его кода.
+
+> **Хотите поиграть в сам мод?** Скачайте публичную бета-версию для macOS в [all-under-heaven-release](https://github.com/chrislitality-svg/all-under-heaven-release/releases) или следите за журналом разработки на [huyicun.cloud/theword](https://www.huyicun.cloud/theword/).
 
 | Часть | Что делает | Где |
 |---|---|---|
@@ -276,13 +281,13 @@ docs/             architecture, design principles, diagrams, translations
 
 <p align="center"><img src="../diagrams/grids.svg" alt="Четыре системы координат одной кампанийной карты" width="100%"></p>
 
-Подробнее: [docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md)
+Подробнее: [docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md) · [CHANGELOG.md](../../CHANGELOG.md)
 
 ## Ограничения — пожалуйста, прочитайте
 
 - **`twkit/` — аккуратная часть.** Она небольшая, документированная и протестированная. Конвейер карты — исследовательский код, написанный в спешке людьми и ИИ вместе. Комментарии в нём частично на китайском, а у многих модулей есть суффиксы раундов (`_r4`, `_d10`). Манифесты фиксируют последний раунд.
 - **Константы карты принадлежат нашей карте.** Карта имеет размер 2040×880 шестиугольных клеток, а восток начинается со столбца 940. Методы общие, а числа — нет.
-- **Проверено на ATTILA.** Разработка шла на macOS-сборке от Feral, а мод выпускается для Windows. В каждой записи руководства указана область применения. «Наверное, в других играх так же» считайте гипотезой, которую нужно проверить.
+- **Проверено на ATTILA.** Разработка шла на macOS-сборке от Feral (и первая публичная бета *«Всё Под Небесами»* сейчас также выходит для macOS), а проверки Windows-установщиков (`twkit ps-gate`) подготовлены для предстоящей версии под Windows. В каждой записи руководства указана область применения. «Наверное, в других играх так же» считайте гипотезой, которую нужно проверить.
 - Конвейер рельефа не может пройти от начала до конца без входов, полученных из игры, а их мы распространять не можем.
 - Собственные механики, таблицы и тексты мода здесь не лежат. В `twkit` собраны универсальные части, переписанные так, чтобы работать в любом моде.
 

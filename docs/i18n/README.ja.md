@@ -21,9 +21,12 @@
 
 <p align="center">
   <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/chrislitality-svg/total-war-attila-map-mod-toolkit?label=release"></a>
+  <a href="https://github.com/chrislitality-svg/all-under-heaven-release/releases"><img alt="All Under Heaven Mod" src="https://img.shields.io/badge/All%20Under%20Heaven-Play%20Mod%20(macOS)-b8860b"></a>
   <img alt="Python" src="https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab">
   <img alt="Lua" src="https://img.shields.io/badge/Lua-5.1%20%2F%20LuaJIT-2c2d72">
   <img alt="Game data" src="https://img.shields.io/badge/game%20data-not%20included-8a2b1d">
+  <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/badge/license-NC%20Share--Alike-4c1"></a>
 </p>
 
 ---
@@ -36,7 +39,7 @@
 - **ゲームしかテストがない。** 確認のたびに起動、ロード画面、そして見張る人が必要になり、結局プレイヤーが不具合を見つける。
 - **修正が定着しない。** 同じ落とし穴が数週間ごとに戻ってきて、毎回別の人が踏む。
 
-このリポジトリは、*[天下大同](#ケーススタディ天下大同)* を作りながら、そこから抜け出した方法の記録です。天下大同は、西暦 395 年の東アジアを加える ATTILA 向けの無料 MOD です。3 つの層があります。
+このリポジトリは、*[天下大同](#ケーススタディ天下大同)* を作りながら、そこから抜け出した方法の記録です。天下大同は、西暦 395 年の東アジアを加える ATTILA 向けの無料 MOD です。4 つの層があります。
 
 | 層 | 内容 | 対象 |
 |---|---|---|
@@ -117,6 +120,8 @@ python -m twkit.db.step_gate base.pack out.pack --tag zz_mymod_int_factions \
 ## ケーススタディ：天下大同
 
 *天下大同*は **Total War: ATTILA** 向けの無料 MOD です。タリム盆地から日本まで、新しい州、河川、山脈、道路、関所、万里の長城を、キャンペーンマップの東アジアに加えます。開発者 1 人が約 40 日で作り、複数の AI コーディングアシスタント（Claude、Codex、Antigravity、GLM）と協働しました。ハンドブックの大半はこの MOD で学んだことです。以下のマップパイプラインは、そのうち最大のコードです。
+
+> **MOD 本体を遊びたい場合：** [all-under-heaven-release](https://github.com/chrislitality-svg/all-under-heaven-release/releases) から macOS 公開ベータ版をダウンロードできます。開発ログは [huyicun.cloud/theword](https://www.huyicun.cloud/theword/) で公開しています。
 
 | 部分 | 役割 | 場所 |
 |---|---|---|
@@ -276,13 +281,13 @@ docs/             architecture, design principles, diagrams, translations
 
 <p align="center"><img src="../diagrams/grids.svg" alt="1 つのキャンペーンマップが持つ 4 つの座標グリッド" width="100%"></p>
 
-詳細：[docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md)
+詳細：[docs/ARCHITECTURE.md](../ARCHITECTURE.md) · [docs/DESIGN_PRINCIPLES.md](../DESIGN_PRINCIPLES.md) · [CHANGELOG.md](../../CHANGELOG.md)
 
 ## 限界 — 必ずお読みください
 
 - **`twkit/` はきれいな部分です。** 小さく、文書化され、テストされています。マップパイプラインは研究用のコードで、人と AI が時間に追われて作りました。コメントの一部は中国語で、多くのモジュールにラウンドの接尾辞（`_r4`、`_d10`）が付いています。マニフェストが固定しているのは最新のラウンドです。
 - **マップの定数は私たちのマップのものです。** マップは 2040×880 の六角セルで、東側は六角セルの 940 列目から始まります。手法は汎用ですが、数値は汎用ではありません。
-- **検証したのは ATTILA です。** 開発は Feral の macOS 版で行い、MOD は Windows 向けに配布します。ハンドブックの各項目に適用範囲を書いてあります。「他のタイトルでもたぶん同じ」は、試すべき仮説として扱ってください。
+- **検証したのは ATTILA です。** 開発は Feral の macOS 版で行い（現在公開中の *天下大同* ベータ版も macOS 向けです）、`twkit ps-gate` などの Windows 配布用ゲートは今後の Windows 版リリース向けに用意しています。ハンドブックの各項目に適用範囲を書いてあります。「他のタイトルでもたぶん同じ」は、試すべき仮説として扱ってください。
 - 地形パイプラインは、ゲームから取り出した入力がないと最初から最後まで動かせません。その入力は同梱できません。
 - この MOD 自体のメカニクス、テーブル、テキストはここにありません。`twkit` には汎用の部分を、どの MOD でも動くよう書き直して収めています。
 

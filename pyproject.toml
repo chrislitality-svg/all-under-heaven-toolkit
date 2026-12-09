@@ -28,6 +28,9 @@ twkit = "twkit.cli:main"
 [project.urls]
 Homepage = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit"
 Issues = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/issues"
+Changelog = "https://github.com/chrislitality-svg/total-war-attila-map-mod-toolkit/blob/main/CHANGELOG.md"
+"Mod Releases" = "https://github.com/chrislitality-svg/all-under-heaven-release/releases"
+"Dev Log" = "https://www.huyicun.cloud/theword/"
 
 [tool.setuptools.packages.find]
 include = ["twkit*"]
