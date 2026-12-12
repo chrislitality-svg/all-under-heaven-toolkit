@@ -31,6 +31,11 @@
 
 ---
 
+## Windows launcher patch (winmm.dll)
+The [1.0.5E patch](tools/winmm_proxy) lets the 32-bit Windows game load the expanded map. [Players can follow the installation guide](https://github.com/chrislitality-svg/all-under-heaven-release/blob/main/INSTALL_en.md).
+- **Build** with MinGW-w64 (`i686-w64-mingw32-gcc`) on your PATH. Run `cd tools/winmm_proxy && ./build.sh` from the repository root.
+- **Verify** by comparing the SHA-256 printed for `winmm.dll` with `feb545a3914f12dcb8d2519764db64edffa0481d3cfcbf1c4f840be60817a09b`.
+
 ## What this is
 
 Small Total War mods are made by hand: open a pack, change some rows, launch the game, look. Large mods
